@@ -8,7 +8,7 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-if ! curl -fsSI --max-time 15 "https://$domaine" | grep -qi '^server: cloudflare'; then
+if ! curl -sSI --max-time 15 "https://$domaine" | grep -qi '^server: cloudflare'; then
     echo "https://$domaine ne passe pas par Cloudflare : activer le nuage orange sur @ et www avant de restreindre le pare-feu." >&2
     exit 1
 fi

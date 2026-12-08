@@ -69,6 +69,7 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 Déploiement (voir `docs/deploiement.md`) :
 
 - **`trustProxies(at: '*')`** : le conteneur ne publie son port que sur `127.0.0.1` du VPS, donc seul Nginx peut le joindre, et l'adresse source vue par Laravel est celle du pont Docker, qui peut changer. Faire confiance à tous les proxys est sûr dans cette topologie ; ne jamais publier le port 8080 sur toutes les interfaces.
+- **`X-Forwarded-For $remote_addr` dans Nginx, jamais `$proxy_add_x_forwarded_for`** (revue de la PR #5) : avec `trustProxies(at: '*')`, Laravel retiendrait la première adresse de la chaîne, qu'un visiteur peut forger. Nginx remplace donc l'en-tête par la seule adresse qu'il a vérifiée ; derrière Cloudflare, `real_ip` en fait déjà l'adresse du visiteur.
 - **Port lié à `127.0.0.1` dans `deploy/docker-compose.yml`** : Docker contourne `ufw` pour les ports publiés.
 - **`APP_KEY` généré sur le VPS** : il n'est ni dans le dépôt ni dans les secrets GitHub.
 - **Fichier `00-adegiz.conf` dans `sshd_config.d`** : sshd garde la première valeur lue ; le préfixe `00` passe avant le `50-cloud-init.conf` d'OVH, qui réactive les mots de passe.
