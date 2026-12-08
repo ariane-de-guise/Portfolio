@@ -18,7 +18,13 @@ trap 'rm -rf "$temp"' EXIT
 
 curl -fsS --max-time 15 https://www.cloudflare.com/ips-v4 -o "$temp/v4"
 curl -fsS --max-time 15 https://www.cloudflare.com/ips-v6 -o "$temp/v6"
-mapfile -t plages < <(cat "$temp/v4" "$temp/v6" | tr -d '\r' | grep -E '^[0-9a-fA-F:.]+/[0-9]+$')
+mapfile -t plages < <(for liste in "$temp/v4" "$temp/v6"; do cat "$liste"; echo; done | tr -d '\r' | grep -v '^[[:space:]]*$')
+for plage in "${plages[@]}"; do
+    if [[ ! "$plage" =~ ^[0-9a-fA-F:.]+/[0-9]+$ ]]; then
+        echo "Plage Cloudflare illisible ($plage) : rien n'a été modifié." >&2
+        exit 1
+    fi
+done
 if (( ${#plages[@]} < 10 )); then
     echo "Liste des adresses Cloudflare incomplète (${#plages[@]} plages) : rien n'a été modifié." >&2
     exit 1
