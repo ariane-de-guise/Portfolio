@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "ariane-de-guise/adegiz",
+    "name": "ariane-de-guise/portfolio",
     "type": "project",
     "description": "Portfolio d’Ariane De Guise (adegiz.com)",
     "keywords": ["portfolio", "laravel"],

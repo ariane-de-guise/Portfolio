@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dossier=/srv/adegiz
+depot=ariane-de-guise/portfolio
+image=ghcr.io/ariane-de-guise/portfolio
+
+refuser() {
+    echo "Commande refusée : $1" >&2
+    exit 2
+}
+
+demarrer() {
+    docker compose pull --quiet
+    docker compose up -d --remove-orphans --wait --wait-timeout 120
+}
+
+revenir() {
+    if [[ ! -s .precedente ]]; then
+        echo "Aucune livraison précédente : arrêt du conteneur." >&2
+        docker compose down
+        return
+    fi
+    cp docker-compose.yml.precedent docker-compose.yml
+    sed -i "s#^ADEGIZ_IMAGE=.*#ADEGIZ_IMAGE=$(cat .precedente)#" .env
+    demarrer
+    echo "Retour à $(cat .precedente)."
+}
+
+read -r -a commande <<< "${SSH_ORIGINAL_COMMAND:-}"
+cd "$dossier"
+
+case "${commande[0]:-}" in
+    livrer)
+        (( ${#commande[@]} == 3 )) || refuser "livrer <commit> <digest>"
+        commit="${commande[1]}"
+        digest="${commande[2]}"
+        [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || refuser "commit invalide"
+        [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || refuser "digest invalide"
+        nouvelle="$image@$digest"
+
+        curl -fsSL --max-time 30 "https://raw.githubusercontent.com/$depot/$commit/deploy/docker-compose.yml" -o docker-compose.yml.nouveau
+        ADEGIZ_IMAGE="$nouvelle" docker compose -f docker-compose.yml.nouveau config -q
+
+        actuelle="$(sed -n 's/^ADEGIZ_IMAGE=//p' .env)"
+        if [[ -n "$actuelle" && "$actuelle" != "$nouvelle" ]]; then
+            printf '%s\n' "$actuelle" > .precedente
+            cp docker-compose.yml docker-compose.yml.precedent
+        fi
+        mv docker-compose.yml.nouveau docker-compose.yml
+        sed -i "s#^ADEGIZ_IMAGE=.*#ADEGIZ_IMAGE=$nouvelle#" .env
+        printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$commit" "$nouvelle" >> livraisons.log
+
+        if ! demarrer; then
+            echo "Le conteneur n'est pas devenu sain : retour en arrière." >&2
+            docker compose logs --no-color --tail 50 app >&2 || true
+            revenir
+            exit 1
+        fi
+        echo "Livré : $nouvelle ($commit)."
+        ;;
+    revenir)
+        (( ${#commande[@]} == 1 )) || refuser "revenir"
+        revenir
+        ;;
+    etat)
+        (( ${#commande[@]} == 1 )) || refuser "etat"
+        sed -n 's/^ADEGIZ_IMAGE=//p' .env
+        docker ps --all --filter label=com.docker.compose.project=adegiz --format '{{.Names}} {{.Status}} {{.Image}}'
+        ;;
+    *)
+        refuser "seules livrer, revenir et etat sont permises"
+        ;;
+esac

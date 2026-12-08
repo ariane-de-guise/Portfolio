@@ -75,6 +75,10 @@ Déploiement (voir `docs/deploiement.md`) :
 - **Fichier `00-adegiz.conf` dans `sshd_config.d`** : sshd garde la première valeur lue ; le préfixe `00` passe avant le `50-cloud-init.conf` d'OVH, qui réactive les mots de passe.
 - **Cloudflare en mode Full (strict), certificat Let's Encrypt sur le VPS** : le trafic reste chiffré jusqu'à Nginx. `deploy/cloudflare.sh` restreint les ports 80 et 443 aux plages de Cloudflare et fait lire `CF-Connecting-IP` à Nginx ; il refuse de s'exécuter si le site ne passe pas par Cloudflare, pour ne jamais couper un site servi en DNS only.
 - **Le guide télécharge `deploy/` depuis `main`** (revue de la PR #5) : c'est la version livrée. `develop` ne sert qu'à la première installation, avant la première livraison.
+- **Clé du CD à commande forcée** (`restrict,command="/usr/local/bin/adegiz-cd"`) : plus strict que Chatvardage, où la clé du CD ouvrait un shell. Une fuite de `CD_SSH_KEY` ne permet que livrer une image de GHCR par digest, revenir en arrière ou lire l'état. `adegiz-cd` est installé à la main par `root` et jamais par le CD, pour qu'un workflow modifié ne puisse pas élargir ses propres droits.
+- **Déploiement lancé par `workflow_dispatch` sur `main`** : un `workflow_run` s'exécute sur la branche par défaut (`develop`), que l'environnement `production` refuse. Le job `declencher-cd` de la CI de `main` lance donc `deploiement.yml` avec `--ref main` ; `GITHUB_TOKEN` a le droit de déclencher un `workflow_dispatch`.
+- **Le digest vient de `sha-<commit>`, jamais d'un tag mobile** : cet alias n'existe que si la CI du commit a réussi tests et analyses, et il n'est jamais republié.
+- **Paquet GHCR public** : le VPS télécharge l'image sans jeton ; aucun identifiant GitHub n'est stocké sur le serveur.
 - **Les scripts de `deploy/` n'ont pas de commentaires non plus** : la documentation est dans `docs/deploiement.md`.
 
 Image Docker :

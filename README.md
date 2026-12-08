@@ -30,7 +30,7 @@ Le site est ensuite sur http://localhost:8000.
 
 ## Image Docker
 
-L'image de production (FrankenPHP, port 8080) est construite et analysée par Trivy à chaque PR. Elle est publiée sur `ghcr.io/ariane-de-guise/adegiz` à chaque push sur `main` (tag `sha-<commit>`) et à chaque tag de version.
+L'image de production (FrankenPHP, port 8080) est construite et analysée par Trivy à chaque PR. Elle est publiée sur `ghcr.io/ariane-de-guise/portfolio` à chaque push sur `main` (tag `sha-<commit>`) et à chaque tag de version.
 
 ```bash
 docker build -t adegiz .
@@ -39,9 +39,8 @@ docker run --rm -p 8080:8080 -e APP_KEY="base64:$(openssl rand -base64 32)" -e S
 
 ## Production
 
-Le site tourne sur un VPS OVH derrière Nginx et Let's Encrypt. Préparation du serveur et fichiers utilisés : [`docs/deploiement.md`](docs/deploiement.md).
+Le site tourne sur un VPS OVH derrière Cloudflare, Nginx et Let's Encrypt. Chaque fusion dans `main` est déployée automatiquement par digest, avec vérification HTTPS et retour arrière en cas d'échec. Préparation du serveur, CD et fichiers utilisés : [`docs/deploiement.md`](docs/deploiement.md).
 
 ## À venir
 
-- Déploiement automatique sur le VPS à chaque fusion dans `main`
 - Page d'accueil d'après la maquette « Autocollants » (direction E), avec Chatvardage en vedette
