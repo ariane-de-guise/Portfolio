@@ -66,6 +66,14 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 - **Larastan au niveau `max`** : `config/` est analysé aussi ; un `env()` passé à une fonction qui attend une chaîne est converti explicitement (`(string) env(...)`) plutôt qu'exclu de l'analyse.
 - **`composer.json` exclu de Prettier** : Composer le réécrit avec son propre format à chaque `require`.
 
+Déploiement (voir `docs/deploiement.md`) :
+
+- **`trustProxies(at: '*')`** : le conteneur ne publie son port que sur `127.0.0.1` du VPS, donc seul Nginx peut le joindre, et l'adresse source vue par Laravel est celle du pont Docker, qui peut changer. Faire confiance à tous les proxys est sûr dans cette topologie ; ne jamais publier le port 8080 sur toutes les interfaces.
+- **Port lié à `127.0.0.1` dans `deploy/docker-compose.yml`** : Docker contourne `ufw` pour les ports publiés.
+- **`APP_KEY` généré sur le VPS** : il n'est ni dans le dépôt ni dans les secrets GitHub.
+- **Fichier `00-adegiz.conf` dans `sshd_config.d`** : sshd garde la première valeur lue ; le préfixe `00` passe avant le `50-cloud-init.conf` d'OVH, qui réactive les mots de passe.
+- **Les scripts de `deploy/` n'ont pas de commentaires non plus** : la documentation est dans `docs/deploiement.md`.
+
 Image Docker :
 
 - **FrankenPHP** (`dunglas/frankenphp`, Alpine) : PHP et le serveur web dans un seul conteneur, sur le port 8080 en HTTP. Le HTTPS est géré par le reverse proxy du VPS, pas par l'image.

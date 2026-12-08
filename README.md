@@ -37,6 +37,10 @@ docker build -t adegiz .
 docker run --rm -p 8080:8080 -e APP_KEY="base64:$(openssl rand -base64 32)" -e SESSION_DRIVER=file -e CACHE_STORE=file adegiz
 ```
 
+## Production
+
+Le site tourne sur un VPS OVH derrière Nginx et Let's Encrypt. Préparation du serveur et fichiers utilisés : [`docs/deploiement.md`](docs/deploiement.md).
+
 ## À venir
 
 - Déploiement automatique sur le VPS à chaque fusion dans `main`
