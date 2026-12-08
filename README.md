@@ -29,6 +29,6 @@ Le site est ensuite sur http://localhost:8000.
 
 ## À venir
 
-- CI, revue automatique des PR par Claude et image Docker analysée par Trivy
+- Revue automatique des PR par Claude et image Docker analysée par Trivy
 - Déploiement automatique sur le VPS à chaque fusion dans `main`
 - Page d'accueil d'après la maquette « Autocollants » (direction E), avec Chatvardage en vedette

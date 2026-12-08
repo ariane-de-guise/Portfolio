@@ -39,9 +39,16 @@ php artisan serve
 ## Validation obligatoire avant PR
 
 ```bash
-php artisan test
+composer audit
+npm audit --audit-level=high
+vendor/bin/pint --test
+vendor/bin/phpstan analyse
+npm run format:check
 npm run build
+php artisan test --coverage --min=100
 ```
+
+Le CI (`.github/workflows/ci.yml`) exécute les mêmes étapes. La couverture demande l'extension PHP `pcov` ou `xdebug` ; sans elle, lancer `php artisan test` en local et laisser la CI mesurer la couverture. Correctifs automatiques : `vendor/bin/pint` et `npm run format`.
 
 Ne jamais déclarer la PR prête si une commande requise échoue.
 
@@ -56,3 +63,5 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 - **Runners GitHub seulement** : aucun runner auto-hébergé. Le dépôt est public, et un runner persistant exécuterait le code de PR non fiables sur la machine qui reçoit ensuite les secrets de déploiement.
 - **Revue automatique par Claude seulement** : pas de relais Copilot ni Codex dans ce dépôt.
 - **`CLAUDE.md` renvoie à ce fichier** : une seule source de consignes pour tous les agents.
+- **Larastan au niveau `max`** : `config/` est analysé aussi ; un `env()` passé à une fonction qui attend une chaîne est converti explicitement (`(string) env(...)`) plutôt qu'exclu de l'analyse.
+- **`composer.json` exclu de Prettier** : Composer le réécrit avec son propre format à chaque `require`.
