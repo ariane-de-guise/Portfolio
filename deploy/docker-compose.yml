@@ -1,0 +1,18 @@
+name: adegiz
+
+services:
+    app:
+        image: ${ADEGIZ_IMAGE:?Définir ADEGIZ_IMAGE dans .env (ghcr.io/ariane-de-guise/adegiz@sha256:...)}
+        restart: unless-stopped
+        env_file: .env
+        ports:
+            - 127.0.0.1:8080:8080
+        volumes:
+            - storage:/app/storage
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges:true
+
+volumes:
+    storage:
