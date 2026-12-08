@@ -72,6 +72,8 @@ Déploiement (voir `docs/deploiement.md`) :
 - **Port lié à `127.0.0.1` dans `deploy/docker-compose.yml`** : Docker contourne `ufw` pour les ports publiés.
 - **`APP_KEY` généré sur le VPS** : il n'est ni dans le dépôt ni dans les secrets GitHub.
 - **Fichier `00-adegiz.conf` dans `sshd_config.d`** : sshd garde la première valeur lue ; le préfixe `00` passe avant le `50-cloud-init.conf` d'OVH, qui réactive les mots de passe.
+- **Cloudflare en mode Full (strict), certificat Let's Encrypt sur le VPS** : le trafic reste chiffré jusqu'à Nginx. `deploy/cloudflare.sh` restreint les ports 80 et 443 aux plages de Cloudflare et fait lire `CF-Connecting-IP` à Nginx ; il refuse de s'exécuter si le site ne passe pas par Cloudflare, pour ne jamais couper un site servi en DNS only.
+- **Le guide télécharge `deploy/` depuis `main`** (revue de la PR #5) : c'est la version livrée. `develop` ne sert qu'à la première installation, avant la première livraison.
 - **Les scripts de `deploy/` n'ont pas de commentaires non plus** : la documentation est dans `docs/deploiement.md`.
 
 Image Docker :
