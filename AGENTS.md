@@ -74,5 +74,6 @@ Image Docker :
 - **Aucun `config:cache` dans l'image** : la configuration dépend des variables d'environnement fournies au démarrage ; la mettre en cache à la construction figerait des valeurs vides.
 - **Trivy bloque les vulnérabilités critiques seulement**, comme Chatvardage. Les vulnérabilités élevées sans correctif (par exemple dans le binaire Go de FrankenPHP) restent visibles dans le journal sans bloquer.
 - **Sortie du scan de secrets jamais affichée** : elle contiendrait le secret trouvé ; seul le nombre est publié.
-- **Publication sur GHCR seulement depuis `main` et les tags `v*`** : `sha-<commit>` à chaque push sur `main`, plus `v<x.y.z>` sur un tag, qui doit désigner le même digest. Les PR et `develop` construisent et analysent l'image sans la publier.
+- **Publication sur GHCR seulement depuis `main` et les tags `v*`** : `sha-<commit>` à chaque push sur `main`, plus `v<x.y.z>` sur un tag. Les PR et `develop` construisent et analysent l'image sans la publier.
+- **`sha-<commit>` n'est jamais republié** (revue de la PR #3) : un build Docker n'est pas reproductible. Si l'alias existe déjà (tag de version posé sur un commit de `main`, ou relance d'un run), le job réanalyse son digest avec Trivy et le réutilise ; `v<x.y.z>` est créé à partir de ce digest, et le job échoue si le push du tag de version donne un autre digest.
 - **Connexion GHCR dans un `DOCKER_CONFIG` temporaire** : le jeton n'est jamais écrit dans la configuration Docker par défaut du runner.

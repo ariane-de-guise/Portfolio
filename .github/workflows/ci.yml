@@ -109,14 +109,23 @@ jobs:
         run: |
           set -o pipefail
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker tag "$IMAGE_LOCALE" "$image:sha-$GITHUB_SHA"
-          docker push "$image:sha-$GITHUB_SHA" | tee publication-sha.log
-          digest=$(awk '$2 == "digest:" {print $3}' publication-sha.log)
-          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::Digest de publication absent"; exit 1; }
+          pousser() {
+            docker push "$1" | tee publication.log
+            digest_pousse=$(awk '$2 == "digest:" {print $3}' publication.log)
+            [[ "$digest_pousse" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::Digest de publication absent pour $1"; exit 1; }
+          }
+          if existant=$(docker buildx imagetools inspect "$image:sha-$GITHUB_SHA" --format '{{json .Manifest}}' 2> /dev/null | jq -er .digest); then
+            docker pull --quiet "$image@$existant"
+            trivy image --quiet --scanners vuln --severity CRITICAL --exit-code 1 --format table "$image@$existant"
+            digest="$existant"
+          else
+            docker tag "$IMAGE_LOCALE" "$image:sha-$GITHUB_SHA"
+            pousser "$image:sha-$GITHUB_SHA"
+            digest="$digest_pousse"
+          fi
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            docker tag "$IMAGE_LOCALE" "$image:$GITHUB_REF_NAME"
-            docker push "$image:$GITHUB_REF_NAME" | tee publication-version.log
-            version_digest=$(awk '$2 == "digest:" {print $3}' publication-version.log)
-            [[ "$version_digest" == "$digest" ]] || { echo "::error::Digests différents entre sha-$GITHUB_SHA et $GITHUB_REF_NAME"; exit 1; }
+            docker tag "$image@$digest" "$image:$GITHUB_REF_NAME"
+            pousser "$image:$GITHUB_REF_NAME"
+            [[ "$digest_pousse" == "$digest" ]] || { echo "::error::$GITHUB_REF_NAME ne désigne pas le digest de sha-$GITHUB_SHA ($digest)"; exit 1; }
           fi
           echo "### Image publiée : \`$image@$digest\`" >> "$GITHUB_STEP_SUMMARY"
