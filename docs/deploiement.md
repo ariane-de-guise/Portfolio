@@ -190,13 +190,13 @@ Le workflow **Déploiement** (`.github/workflows/deploiement.yml`) :
 1. vérifie que le commit est la tête de `main` (un commit plus ancien n'est livré que si l'entrée `ancien` est cochée) et lit le digest de `sha-<commit>` sur GHCR. L'alias n'existe que si la CI de ce commit a réussi ses tests et ses analyses ;
 2. se connecte au VPS en SSH par son IP, avec la clé du CD et la clé d'hôte vérifiée (`StrictHostKeyChecking=yes`) ;
 3. demande `livrer <commit> <digest>` : sur le VPS, `adegiz-cd` télécharge le `docker-compose.yml` de ce commit, mémorise l'image en service, écrit la nouvelle image par digest dans `.env`, puis `docker compose up --wait` attend que le conteneur soit sain. Sinon, il revient lui-même à l'image précédente ;
-4. vérifie `https://adegiz.com/up` et `https://adegiz.com/` à travers Cloudflare. En cas d'échec, il demande `revenir`, et le run reste rouge.
+4. vérifie `https://adegiz.com/up` et `https://adegiz.com/` à travers Cloudflare. En cas d'échec, il demande `sante` : si le conteneur répond sur `127.0.0.1:8080`, la panne est ailleurs (Cloudflare, DNS, Nginx) et la livraison est conservée ; sinon il demande `revenir`. Dans les deux cas, le run reste rouge.
 
 Une seule livraison tourne à la fois. Si la CI d'un commit se termine alors que `main` a déjà avancé, `declencher-cd` ne lance rien : la CI du commit suivant s'en charge. Sur le VPS, `/srv/adegiz/livraisons.log` garde l'historique des livraisons, et `.precedente` l'image vers laquelle `revenir` retourne.
 
 ### Clé du CD : une commande forcée
 
-La clé du CD ne peut pas ouvrir de shell. Sa ligne dans `~ubuntu/.ssh/authorized_keys` commence par `restrict,command="/usr/local/bin/adegiz-cd"` : toute connexion avec elle exécute `adegiz-cd`, qui n'accepte que `livrer <commit> <digest>`, `revenir` et `etat`, avec des arguments validés. `adegiz-cd` est [`deploy/cd-ssh.sh`](../deploy/cd-ssh.sh), installé à la main, appartenant à `root` :
+La clé du CD ne peut pas ouvrir de shell. Sa ligne dans `~ubuntu/.ssh/authorized_keys` commence par `restrict,command="/usr/local/bin/adegiz-cd"` : toute connexion avec elle exécute `adegiz-cd`, qui n'accepte que `livrer <commit> <digest>`, `revenir`, `etat` et `sante`, avec des arguments validés. Avant de télécharger le `docker-compose.yml` d'un commit, `livrer` demande à l'API de GitHub (`compare/main...<commit>`) que ce commit appartienne à `main` : une clé du CD volée ne peut pas faire lancer le Compose d'une branche ou d'un fork. `adegiz-cd` est [`deploy/cd-ssh.sh`](../deploy/cd-ssh.sh), installé à la main, appartenant à `root` :
 
 ```bash
 poste$ scp deploy/cd-ssh.sh ubuntu@<IP>:/tmp/cd-ssh.sh

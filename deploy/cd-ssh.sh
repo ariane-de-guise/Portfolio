@@ -39,6 +39,9 @@ case "${commande[0]:-}" in
         [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || refuser "digest invalide"
         nouvelle="$image@$digest"
 
+        statut=$(curl -fsSL --max-time 30 -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$depot/compare/main...$commit" | jq -r .status) || refuser "impossible de vérifier que $commit appartient à main"
+        [[ "$statut" == identical || "$statut" == behind ]] || refuser "$commit n'appartient pas à main ($statut)"
+
         curl -fsSL --max-time 30 "https://raw.githubusercontent.com/$depot/$commit/deploy/docker-compose.yml" -o docker-compose.yml.nouveau
         ADEGIZ_IMAGE="$nouvelle" docker compose -f docker-compose.yml.nouveau config -q
 
@@ -68,7 +71,13 @@ case "${commande[0]:-}" in
         sed -n 's/^ADEGIZ_IMAGE=//p' .env
         docker ps --all --filter label=com.docker.compose.project=adegiz --format '{{.Names}} {{.Status}} {{.Image}}'
         ;;
+    sante)
+        (( ${#commande[@]} == 1 )) || refuser "sante"
+        curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:8080/up
+        curl -fsS --max-time 10 -o /dev/null -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/
+        echo "Le conteneur répond sur 127.0.0.1:8080."
+        ;;
     *)
-        refuser "seules livrer, revenir et etat sont permises"
+        refuser "seules livrer, revenir, etat et sante sont permises"
         ;;
 esac

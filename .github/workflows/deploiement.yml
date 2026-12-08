@@ -94,12 +94,17 @@ jobs:
           done
           echo "::error::https://adegiz.com ne répond pas après la livraison"
           exit 1
-      - name: Revenir à l'image précédente
+      - name: Revenir à l'image précédente si le conteneur est en cause
         if: ${{ failure() && steps.livrer.outcome == 'success' && steps.verifier.outcome == 'failure' }}
         run: |
           read -r -a options <<< "$SSH_OPTIONS"
+          if ssh "${options[@]}" "$CD_SSH_CIBLE" sante; then
+            echo "::error::Le conteneur livré répond sur le VPS : la panne est entre les visiteurs et le VPS (Cloudflare, DNS, Nginx, pare-feu). Livraison conservée."
+            echo "### Livraison conservée : conteneur sain sur le VPS, https://adegiz.com injoignable" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           ssh "${options[@]}" "$CD_SSH_CIBLE" revenir
-          echo "### Retour à l'image précédente après l'échec de la vérification HTTPS" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Retour à l'image précédente : le conteneur livré ne répond pas sur le VPS" >> "$GITHUB_STEP_SUMMARY"
       - name: Effacer la clé SSH
         if: ${{ always() }}
         run: rm -rf "${SSH_DOSSIER:-/nonexistent}"
