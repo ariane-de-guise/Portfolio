@@ -65,3 +65,14 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 - **`CLAUDE.md` renvoie à ce fichier** : une seule source de consignes pour tous les agents.
 - **Larastan au niveau `max`** : `config/` est analysé aussi ; un `env()` passé à une fonction qui attend une chaîne est converti explicitement (`(string) env(...)`) plutôt qu'exclu de l'analyse.
 - **`composer.json` exclu de Prettier** : Composer le réécrit avec son propre format à chaque `require`.
+
+Image Docker :
+
+- **FrankenPHP** (`dunglas/frankenphp`, Alpine) : PHP et le serveur web dans un seul conteneur, sur le port 8080 en HTTP. Le HTTPS est géré par le reverse proxy du VPS, pas par l'image.
+- **Images de base épinglées par tag et digest** : Dependabot (écosystème `docker`) propose les mises à jour des deux ensemble.
+- **Utilisateur `adegiz` (UID 10001), jamais root** : `setcap -r` retire à FrankenPHP la capacité d'écouter sous le port 1024, inutile sur 8080.
+- **Aucun `config:cache` dans l'image** : la configuration dépend des variables d'environnement fournies au démarrage ; la mettre en cache à la construction figerait des valeurs vides.
+- **Trivy bloque les vulnérabilités critiques seulement**, comme Chatvardage. Les vulnérabilités élevées sans correctif (par exemple dans le binaire Go de FrankenPHP) restent visibles dans le journal sans bloquer.
+- **Sortie du scan de secrets jamais affichée** : elle contiendrait le secret trouvé ; seul le nombre est publié.
+- **Publication sur GHCR seulement depuis `main` et les tags `v*`** : `sha-<commit>` à chaque push sur `main`, plus `v<x.y.z>` sur un tag, qui doit désigner le même digest. Les PR et `develop` construisent et analysent l'image sans la publier.
+- **Connexion GHCR dans un `DOCKER_CONFIG` temporaire** : le jeton n'est jamais écrit dans la configuration Docker par défaut du runner.

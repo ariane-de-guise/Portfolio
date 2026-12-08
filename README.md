@@ -25,10 +25,19 @@ Le site est ensuite sur http://localhost:8000.
 - `develop` est la branche par défaut. Chaque changement part d'une branche `feature/<sujet>` et revient par une PR vers `develop`.
 - Une PR `develop` → `main` livre une version en production.
 - Les conventions (aucun commentaire dans le code, couverture à 100 %, validation avant PR) sont dans [`AGENTS.md`](AGENTS.md).
-- Dependabot propose chaque lundi les mises à jour mineures et correctives de Composer, npm et GitHub Actions, sur `develop`.
+- Dependabot propose chaque lundi les mises à jour mineures et correctives de Composer, npm, Docker et GitHub Actions, sur `develop`.
+- Chaque PR reçoit une revue automatique de Claude (voir [`docs/revues-github.md`](docs/revues-github.md)).
+
+## Image Docker
+
+L'image de production (FrankenPHP, port 8080) est construite et analysée par Trivy à chaque PR. Elle est publiée sur `ghcr.io/ariane-de-guise/adegiz` à chaque push sur `main` (tag `sha-<commit>`) et à chaque tag de version.
+
+```bash
+docker build -t adegiz .
+docker run --rm -p 8080:8080 -e APP_KEY="base64:$(openssl rand -base64 32)" -e SESSION_DRIVER=file -e CACHE_STORE=file adegiz
+```
 
 ## À venir
 
-- Revue automatique des PR par Claude et image Docker analysée par Trivy
 - Déploiement automatique sur le VPS à chaque fusion dans `main`
 - Page d'accueil d'après la maquette « Autocollants » (direction E), avec Chatvardage en vedette
