@@ -65,3 +65,16 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 - **`CLAUDE.md` renvoie à ce fichier** : une seule source de consignes pour tous les agents.
 - **Larastan au niveau `max`** : `config/` est analysé aussi ; un `env()` passé à une fonction qui attend une chaîne est converti explicitement (`(string) env(...)`) plutôt qu'exclu de l'analyse.
 - **`composer.json` exclu de Prettier** : Composer le réécrit avec son propre format à chaque `require`.
+
+Image Docker :
+
+- **FrankenPHP** (`dunglas/frankenphp`, Alpine) : PHP et le serveur web dans un seul conteneur, sur le port 8080 en HTTP. Le HTTPS est géré par le reverse proxy du VPS, pas par l'image.
+- **Images de base épinglées par tag et digest** : Dependabot (écosystème `docker`) propose les mises à jour des deux ensemble.
+- **Utilisateur `adegiz` (UID 10001), jamais root** : `setcap -r` retire à FrankenPHP la capacité d'écouter sous le port 1024, inutile sur 8080.
+- **Aucun `config:cache` dans l'image** : la configuration dépend des variables d'environnement fournies au démarrage ; la mettre en cache à la construction figerait des valeurs vides.
+- **Trivy bloque les vulnérabilités critiques seulement**, comme Chatvardage. Les vulnérabilités élevées sans correctif (par exemple dans le binaire Go de FrankenPHP) restent visibles dans le journal sans bloquer.
+- **Sortie du scan de secrets jamais affichée** : elle contiendrait le secret trouvé ; seul le nombre est publié.
+- **Publication sur GHCR seulement depuis `main` et les tags `v*`** : `sha-<commit>` à chaque push sur `main`, plus `v<x.y.z>` sur un tag. Les PR et `develop` construisent et analysent l'image sans la publier.
+- **`sha-<commit>` n'est jamais republié** (revue de la PR #3) : un build Docker n'est pas reproductible. Si l'alias existe déjà (tag de version posé sur un commit de `main`, ou relance d'un run), le job réanalyse son digest avec Trivy et le réutilise ; `v<x.y.z>` est créé à partir de ce digest, et le job échoue si le push du tag de version donne un autre digest. Seule une réponse « introuvable » du registre fait construire un nouvel alias ; toute autre erreur arrête la publication. Le job `image` est sérialisé par commit (`concurrency: image-<sha>`), pour que le run de `main` et celui d'un tag posé juste après ne publient pas en même temps. GitHub ne garde qu'un run en attente par groupe : si un troisième run du même commit arrive pendant qu'un autre attend (par exemple une relance), celui qui attendait est annulé et apparaît comme tel dans Actions ; le relancer suffit.
+- **Un tag de version doit viser un commit de `main` et suivre `v<x.y.z>`** : sinon le job `image` échoue avant toute construction, et rien n'est publié.
+- **Connexion GHCR dans un `DOCKER_CONFIG` temporaire** : le jeton n'est jamais écrit dans la configuration Docker par défaut du runner.
