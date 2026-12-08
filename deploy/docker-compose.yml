@@ -2,7 +2,7 @@ name: adegiz
 
 services:
     app:
-        image: ${ADEGIZ_IMAGE:?Définir ADEGIZ_IMAGE dans .env (ghcr.io/ariane-de-guise/adegiz@sha256:...)}
+        image: ${ADEGIZ_IMAGE:?Définir ADEGIZ_IMAGE dans .env (ghcr.io/ariane-de-guise/portfolio@sha256:...)}
         restart: unless-stopped
         env_file: .env
         ports:

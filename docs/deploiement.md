@@ -84,7 +84,7 @@ Les deux doivent répondre `<IP>` avant la section 4. Le nuage orange s'active �
 Télécharger le script, le lire, puis le lancer :
 
 ```bash
-vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/adegiz/$REF/deploy/preparer-vps.sh
+vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/preparer-vps.sh
 vps$ less preparer-vps.sh
 vps$ sudo bash preparer-vps.sh
 ```
@@ -116,7 +116,7 @@ vps$ sudo ufw status
 Installer le site Nginx et retirer celui par défaut :
 
 ```bash
-vps$ sudo curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/adegiz/$REF/deploy/nginx/adegiz.conf -o /etc/nginx/sites-available/adegiz.conf
+vps$ sudo curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/nginx/adegiz.conf -o /etc/nginx/sites-available/adegiz.conf
 vps$ sudo ln -s /etc/nginx/sites-available/adegiz.conf /etc/nginx/sites-enabled/adegiz.conf
 vps$ sudo rm /etc/nginx/sites-enabled/default
 vps$ sudo nginx -t && sudo systemctl reload nginx
@@ -135,8 +135,8 @@ Tant que l'application n'est pas déployée, `https://adegiz.com` répond `502 B
 
 ```bash
 vps$ cd /srv/adegiz
-vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/adegiz/$REF/deploy/docker-compose.yml
-vps$ curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/adegiz/$REF/deploy/env.production.example -o .env
+vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/docker-compose.yml
+vps$ curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/env.production.example -o .env
 vps$ chmod 600 .env
 vps$ sed -i "s#^APP_KEY=.*#APP_KEY=base64:$(openssl rand -base64 32)#" .env
 ```
@@ -153,7 +153,7 @@ Une fois `https://adegiz.com` servi avec le certificat de Certbot :
 
     ```bash
     vps$ curl -sI https://adegiz.com | grep -i '^server'
-    vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/adegiz/$REF/deploy/cloudflare.sh
+    vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/cloudflare.sh
     vps$ less cloudflare.sh
     vps$ sudo bash cloudflare.sh
     ```
@@ -175,6 +175,75 @@ vps$ sudo ufw allow 'Nginx Full'
 ```
 
 Relancer `preparer-vps.sh` rouvre aussi `Nginx Full` : relancer ensuite `cloudflare.sh`.
+
+## 7. Déploiement continu
+
+### Fonctionnement
+
+| Événement                       | Effet                                                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| PR fusionnée dans `develop`     | CI seulement (tests, image construite et analysée, non publiée). Rien n'est déployé.                                         |
+| PR `develop` → `main` fusionnée | CI de `main` : l'image `sha-<commit>` est publiée sur GHCR, puis le job `declencher-cd` lance **Déploiement** sur ce commit. |
+
+Le workflow **Déploiement** (`.github/workflows/deploiement.yml`) :
+
+1. vérifie que le commit est la tête de `main` (un commit plus ancien n'est livré que si l'entrée `ancien` est cochée) et lit le digest de `sha-<commit>` sur GHCR. L'alias n'existe que si la CI de ce commit a réussi ses tests et ses analyses ;
+2. se connecte au VPS en SSH par son IP, avec la clé du CD et la clé d'hôte vérifiée (`StrictHostKeyChecking=yes`) ;
+3. demande `livrer <commit> <digest>` : sur le VPS, `adegiz-cd` télécharge le `docker-compose.yml` de ce commit, mémorise l'image en service, écrit la nouvelle image par digest dans `.env`, puis `docker compose up --wait` attend que le conteneur soit sain. Sinon, il revient lui-même à l'image précédente ;
+4. vérifie `https://adegiz.com/up` et `https://adegiz.com/` à travers Cloudflare. En cas d'échec, il demande `sante` : si le conteneur répond sur `127.0.0.1:8080`, la panne est ailleurs (Cloudflare, DNS, Nginx) et la livraison est conservée ; sinon il demande `revenir`. Dans les deux cas, le run reste rouge.
+
+Une seule livraison tourne à la fois. Si la CI d'un commit se termine alors que `main` a déjà avancé, `declencher-cd` ne lance rien : la CI du commit suivant s'en charge. Sur le VPS, `/srv/adegiz/livraisons.log` garde l'historique des livraisons, et `.precedente` l'image vers laquelle `revenir` retourne.
+
+### Clé du CD : une commande forcée
+
+La clé du CD ne peut pas ouvrir de shell. Sa ligne dans `~ubuntu/.ssh/authorized_keys` commence par `restrict,command="/usr/local/bin/adegiz-cd"` : toute connexion avec elle exécute `adegiz-cd`, qui n'accepte que `livrer <commit> <digest>`, `revenir`, `etat` et `sante`, avec des arguments validés. Avant de télécharger le `docker-compose.yml` d'un commit, `livrer` demande à l'API de GitHub (`compare/main...<commit>`) que ce commit appartienne à `main` : une clé du CD volée ne peut pas faire lancer le Compose d'une branche ou d'un fork. `adegiz-cd` est [`deploy/cd-ssh.sh`](../deploy/cd-ssh.sh), installé à la main, appartenant à `root` :
+
+```bash
+poste$ scp deploy/cd-ssh.sh ubuntu@<IP>:/tmp/cd-ssh.sh
+vps$ sudo install -o root -g root -m 0755 /tmp/cd-ssh.sh /usr/local/bin/adegiz-cd && rm /tmp/cd-ssh.sh
+```
+
+Le CD ne met jamais `adegiz-cd` à jour lui-même : après une modification de `deploy/cd-ssh.sh` livrée sur `main`, le réinstaller ainsi. Le `docker-compose.yml`, lui, suit le commit livré.
+
+Créer et installer la clé (une seule fois) :
+
+```bash
+poste$ ssh-keygen -t ed25519 -N '' -C github-actions-cd-adegiz -f /tmp/cd-adegiz
+poste$ printf 'restrict,command="/usr/local/bin/adegiz-cd" %s\n' "$(cat /tmp/cd-adegiz.pub)" | ssh ubuntu@<IP> 'cat >> ~/.ssh/authorized_keys'
+poste$ gh secret set CD_SSH_KEY --repo ariane-de-guise/portfolio --env production < /tmp/cd-adegiz
+poste$ ssh-keyscan -t ed25519 <IP> | gh secret set CD_SSH_KNOWN_HOSTS --repo ariane-de-guise/portfolio --env production
+poste$ shred -u /tmp/cd-adegiz /tmp/cd-adegiz.pub
+```
+
+Comparer la clé d'hôte obtenue par `ssh-keyscan` avec celle du VPS (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` sur le VPS) avant de la croire. Pour révoquer la clé du CD, retirer la ligne `github-actions-cd-adegiz` de `~ubuntu/.ssh/authorized_keys`.
+
+### Environnement GitHub `production`
+
+| Réglage               | Valeur                                                      |
+| --------------------- | ----------------------------------------------------------- |
+| Branches de livraison | `main` seulement                                            |
+| `CD_SSH_CIBLE`        | Variable : `ubuntu@<IP>`                                    |
+| `CD_SSH_KEY`          | Secret : clé privée du CD                                   |
+| `CD_SSH_KNOWN_HOSTS`  | Secret : clé d'hôte ED25519 du VPS, au format `known_hosts` |
+
+Le paquet `ghcr.io/ariane-de-guise/portfolio` est public, comme le dépôt : le VPS télécharge l'image sans jeton.
+
+### Suivre et intervenir
+
+- Onglet **Actions** › **Déploiement** : un run par livraison, avec le digest livré dans le résumé.
+- Redéployer la tête de `main`, ou revenir volontairement à un commit plus ancien de `main` déjà publié :
+
+    ```bash
+    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main
+    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main -f commit=<sha> -f ancien=true
+    ```
+
+- État et retour arrière depuis le VPS :
+
+    ```bash
+    vps$ cd /srv/adegiz && docker compose ps && tail livraisons.log
+    vps$ SSH_ORIGINAL_COMMAND=revenir /usr/local/bin/adegiz-cd
+    ```
 
 ## Points de contrôle
 

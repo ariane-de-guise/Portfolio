@@ -55,7 +55,7 @@ jobs:
       - name: Valider le Compose de production
         run: |
           cp deploy/env.production.example deploy/.env
-          sed -i 's#^ADEGIZ_IMAGE=$#ADEGIZ_IMAGE=ghcr.io/ariane-de-guise/adegiz@sha256:0000000000000000000000000000000000000000000000000000000000000000#' deploy/.env
+          sed -i 's#^ADEGIZ_IMAGE=$#ADEGIZ_IMAGE=ghcr.io/ariane-de-guise/portfolio@sha256:0000000000000000000000000000000000000000000000000000000000000000#' deploy/.env
           docker compose -f deploy/docker-compose.yml config -q
           rm deploy/.env
       - name: Valider la configuration Nginx
@@ -165,3 +165,23 @@ jobs:
             [[ "$digest_pousse" == "$digest" ]] || { echo "::error::$GITHUB_REF_NAME ne désigne pas le digest de sha-$GITHUB_SHA ($digest)"; exit 1; }
           fi
           echo "### Image publiée : \`$image@$digest\`" >> "$GITHUB_STEP_SUMMARY"
+
+  declencher-cd:
+    needs: [lint-test, deploiement, image]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Lancer le déploiement de ce commit s'il est toujours la tête de main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tete=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$tete" != "$GITHUB_SHA" ]]; then
+            echo "::notice::$GITHUB_SHA n'est plus la tête de main ($tete) : pas de déploiement, la CI de $tete s'en charge"
+            exit 0
+          fi
+          gh workflow run deploiement.yml --repo "$GITHUB_REPOSITORY" --ref main -f commit="$GITHUB_SHA"
