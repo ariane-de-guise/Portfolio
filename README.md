@@ -27,6 +27,7 @@ Le site est ensuite sur http://localhost:8000.
 - Les conventions (aucun commentaire dans le code, couverture à 100 %, validation avant PR) sont dans [`AGENTS.md`](AGENTS.md).
 - Dependabot propose chaque lundi les mises à jour mineures et correctives de Composer, npm, Docker et GitHub Actions, sur `develop`.
 - Chaque PR reçoit une revue automatique de Claude (voir [`docs/revues-github.md`](docs/revues-github.md)).
+- `develop` et `main` sont protégées : aucun push direct, la CI doit passer avant la fusion. Les tags `v*` ne peuvent être ni déplacés ni supprimés.
 
 ## Image Docker
 
