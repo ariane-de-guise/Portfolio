@@ -187,12 +187,12 @@ Relancer `preparer-vps.sh` rouvre aussi `Nginx Full` : relancer ensuite `cloudfl
 
 Le workflow **Déploiement** (`.github/workflows/deploiement.yml`) :
 
-1. vérifie que le commit appartient à `main` et lit le digest de `sha-<commit>` sur GHCR. L'alias n'existe que si la CI de ce commit a réussi ses tests et ses analyses ;
+1. vérifie que le commit est la tête de `main` (un commit plus ancien n'est livré que si l'entrée `ancien` est cochée) et lit le digest de `sha-<commit>` sur GHCR. L'alias n'existe que si la CI de ce commit a réussi ses tests et ses analyses ;
 2. se connecte au VPS en SSH par son IP, avec la clé du CD et la clé d'hôte vérifiée (`StrictHostKeyChecking=yes`) ;
 3. demande `livrer <commit> <digest>` : sur le VPS, `adegiz-cd` télécharge le `docker-compose.yml` de ce commit, mémorise l'image en service, écrit la nouvelle image par digest dans `.env`, puis `docker compose up --wait` attend que le conteneur soit sain. Sinon, il revient lui-même à l'image précédente ;
 4. vérifie `https://adegiz.com/up` et `https://adegiz.com/` à travers Cloudflare. En cas d'échec, il demande `revenir`, et le run reste rouge.
 
-Une seule livraison tourne à la fois. Sur le VPS, `/srv/adegiz/livraisons.log` garde l'historique des livraisons, et `.precedente` l'image vers laquelle `revenir` retourne.
+Une seule livraison tourne à la fois. Si la CI d'un commit se termine alors que `main` a déjà avancé, `declencher-cd` ne lance rien : la CI du commit suivant s'en charge. Sur le VPS, `/srv/adegiz/livraisons.log` garde l'historique des livraisons, et `.precedente` l'image vers laquelle `revenir` retourne.
 
 ### Clé du CD : une commande forcée
 
@@ -231,11 +231,11 @@ Le paquet `ghcr.io/ariane-de-guise/portfolio` est public, comme le dépôt : le 
 ### Suivre et intervenir
 
 - Onglet **Actions** › **Déploiement** : un run par livraison, avec le digest livré dans le résumé.
-- Redéployer la tête de `main`, ou un commit précis de `main` déjà publié :
+- Redéployer la tête de `main`, ou revenir volontairement à un commit plus ancien de `main` déjà publié :
 
     ```bash
     poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main
-    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main -f commit=<sha>
+    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main -f commit=<sha> -f ancien=true
     ```
 
 - État et retour arrière depuis le VPS :

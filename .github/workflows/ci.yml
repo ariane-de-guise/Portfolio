@@ -173,8 +173,15 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: write
+      contents: read
     steps:
-      - name: Lancer le déploiement de ce commit
+      - name: Lancer le déploiement de ce commit s'il est toujours la tête de main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploiement.yml --repo "$GITHUB_REPOSITORY" --ref main -f commit="$GITHUB_SHA"
+        run: |
+          tete=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$tete" != "$GITHUB_SHA" ]]; then
+            echo "::notice::$GITHUB_SHA n'est plus la tête de main ($tete) : pas de déploiement, la CI de $tete s'en charge"
+            exit 0
+          fi
+          gh workflow run deploiement.yml --repo "$GITHUB_REPOSITORY" --ref main -f commit="$GITHUB_SHA"
