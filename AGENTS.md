@@ -1,47 +1,58 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# AGENTS.md — adegiz
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+Ce fichier explique aux agents IA (Claude Code, Codex, Copilot, etc.) comment travailler dans ce dépôt.
+Lis-le en entier avant toute modification.
 
-## Prerequisites
+## Mission
 
-Verify that PHP and Composer are available:
+Portfolio d'Ariane De Guise, publié sur [adegiz.com](https://adegiz.com). Application Laravel 13 (PHP 8.3+), construite avec Vite.
 
-```sh
-php -v
-composer -V
+Le site présente une développeuse polyvalente qui s'oriente vers le DevOps : Chatvardage et son infrastructure en vedette, puis une grille des autres projets. Les jeux ne sont pas présentés comme spécialité.
+
+## Commandes
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run dev
+php artisan serve
 ```
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+## Branches et livraison
 
-macOS:
+- `develop` est la branche par défaut. Tout le travail part d'une branche `feature/<sujet>` (ou `fix/<sujet>`) créée depuis `develop`, et revient par une PR vers `develop`.
+- Une livraison passe par une PR `develop` → `main`. La fusion dans `main` déclenche le déploiement en production.
+- Les versions sont des tags annotés `v<x.y.z>` posés sur `main` : `git tag -a v<x.y.z> -m "<résumé>"`. Ne jamais déplacer un tag existant ; la version suivante reçoit un nouveau tag. Une release GitHub accompagne chaque tag.
+- Mineure si une fonctionnalité s'ajoute, correction si seuls des correctifs sont livrés.
+- Jamais de push direct ni de force push sur `develop` ou `main`.
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
+## Code
+
+- **Aucun commentaire dans le code.** Seules les directives d'outils sont permises (`@phpstan-ignore`, `prettier-ignore`, etc.). Les explications vont dans le README, `docs/` ou ce fichier. Les migrations ne sont pas visées.
+- **Couverture à 100 %** sur le code de l'application (`app/`). Aucun test artificiel ni exclusion pour gonfler les métriques.
+- Le formatage est vérifié en CI : lancer les formateurs avant de pousser.
+- Fins de ligne LF partout (imposées par `.gitattributes`).
+
+## Validation obligatoire avant PR
+
+```bash
+php artisan test
+npm run build
 ```
 
-Windows PowerShell:
+Ne jamais déclarer la PR prête si une commande requise échoue.
 
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
+## Variables et sécurité
 
-Linux:
+- `.env` ne doit jamais être commité. `.env.example` contient seulement des valeurs de développement.
+- Aucun secret dans le dépôt, les journaux de CI ni les commentaires de PR : le dépôt est public.
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
+## Choix délibérés (ne pas « corriger »)
 
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- **Pas d'environnement de dev hébergé** : `develop` est validé par la CI seulement ; seule la production tourne sur le VPS. Le contenu d'un portfolio ne justifie pas une deuxième pile.
+- **Runners GitHub seulement** : aucun runner auto-hébergé. Le dépôt est public, et un runner persistant exécuterait le code de PR non fiables sur la machine qui reçoit ensuite les secrets de déploiement.
+- **Revue automatique par Claude seulement** : pas de relais Copilot ni Codex dans ce dépôt.
+- **`CLAUDE.md` renvoie à ce fichier** : une seule source de consignes pour tous les agents.

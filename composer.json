@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "ariane-de-guise/adegiz",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Portfolio d’Ariane De Guise (adegiz.com)",
+    "keywords": ["portfolio", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
