@@ -322,7 +322,7 @@ return [
         'contexte' => [
             'Cours' => '420-5D4-ST',
             'Session' => 'Automne 2026',
-            'Équipe' => 'En binôme',
+            'Équipe' => 'Solo',
         ],
         'description' => [
             "L'agent apprend à jouer par renforcement, d'abord par Monte-Carlo puis par Q-learning, et se mesure à un joueur de référence qui s'arrête toujours à 17.",
