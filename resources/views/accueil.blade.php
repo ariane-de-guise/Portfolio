@@ -3,7 +3,7 @@
         <div class="flex flex-wrap gap-3">
             <x-pastille class="-rotate-3 bg-menthe">en route vers le DevOps</x-pastille>
             <x-pastille class="rotate-2 bg-lavande">stage : 31 mars au 25 mai 2027</x-pastille>
-            <x-pastille class="-rotate-1 bg-white">Saint-Jean-sur-Richelieu</x-pastille>
+            <x-pastille class="-rotate-1 bg-surface">Montréal, Québec</x-pastille>
         </div>
 
         <h1
@@ -31,7 +31,7 @@
 
         <div class="flex flex-wrap items-stretch gap-6">
             <article
-                class="flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-[20px] border-2 border-encre bg-white shadow-carte"
+                class="flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-[20px] border-2 border-encre bg-surface shadow-carte"
             >
                 <img
                     src="{{ asset('images/projets/chatvardage.webp') }}"
@@ -46,12 +46,12 @@
                     <div class="grid grid-cols-2 gap-4 sm:flex sm:flex-col sm:gap-5">
                         @foreach ([
                                 'Vers dev' => [
-                                    ['PR fusionnée', 'bg-white'],
+                                    ['PR fusionnée', 'bg-surface'],
                                     ['CI + Trivy', 'bg-azur'],
                                     ['dev', 'bg-menthe'],
                                 ],
                                 'Vers prod' => [
-                                    ['fusion vers main', 'bg-white'],
+                                    ['fusion vers main', 'bg-surface'],
                                     ['sauvegarde', 'bg-lavande'],
                                     ['prod', 'bg-bleu text-white'],
                                 ],
@@ -105,7 +105,7 @@
                         ['Déploiement continu', 'Chaque PR fusionnée part en dev. La fusion vers main part en prod, avec une sauvegarde d\'abord.', 'bg-menthe'],
                         ['Runners auto-hébergés', 'La CI de 10 dépôts roule sur notre VPS OVH plutôt que sur des minutes payantes.', 'bg-azur'],
                         ['Sécurité', 'Images scannées par Trivy. En prod, 3 ports ouverts. En dev, aucun, grâce à un tunnel.', 'bg-lavande'],
-                        ['8 services, 1 commande', 'PostgreSQL, Redis, 4 services, passerelle et tableau de bord, avec sauvegarde chaque nuit à 2 h.', 'bg-white'],
+                        ['8 services, 1 commande', 'PostgreSQL, Redis, 4 services, passerelle et tableau de bord, avec sauvegarde chaque nuit à 2 h.', 'bg-surface'],
                     ]
                     as [$titre, $texte, $couleur])
                     <div class="{{ $couleur }} flex flex-col gap-1 rounded-2xl border-2 border-encre p-[18px]">

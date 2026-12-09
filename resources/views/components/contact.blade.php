@@ -9,7 +9,7 @@
     </div>
     <ul class="flex flex-wrap gap-3 font-semibold">
         @foreach ([
-                ['ariane@adegiz.com', 'mailto:ariane@adegiz.com', 'bg-white'],
+                ['ariane@adegiz.com', 'mailto:ariane@adegiz.com', 'bg-surface'],
                 ['GitHub', 'https://github.com/ariane-de-guise', 'bg-menthe'],
                 ['LinkedIn', 'https://www.linkedin.com/in/ariane-de-guise-a52237455/', 'bg-lavande'],
             ]

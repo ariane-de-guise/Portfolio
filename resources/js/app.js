@@ -1,3 +1,43 @@
+const racine = document.documentElement;
+const preferenceSysteme = matchMedia('(prefers-color-scheme: dark)');
+const bascule = document.querySelector('[data-theme-bascule]');
+
+const lireChoix = () => {
+    try {
+        return localStorage.getItem('theme');
+    } catch {
+        return null;
+    }
+};
+
+const appliquerTheme = (sombre) => {
+    racine.classList.toggle('dark', sombre);
+    if (bascule) {
+        bascule.setAttribute(
+            'aria-label',
+            sombre
+                ? bascule.dataset.libelleClair
+                : bascule.dataset.libelleSombre,
+        );
+    }
+};
+
+appliquerTheme(racine.classList.contains('dark'));
+
+bascule?.addEventListener('click', () => {
+    const sombre = !racine.classList.contains('dark');
+    appliquerTheme(sombre);
+    try {
+        localStorage.setItem('theme', sombre ? 'sombre' : 'clair');
+    } catch {}
+});
+
+preferenceSysteme.addEventListener('change', (evenement) => {
+    if (lireChoix() === null) {
+        appliquerTheme(evenement.matches);
+    }
+});
+
 const visionneuse = document.getElementById('visionneuse');
 
 if (visionneuse instanceof HTMLDialogElement) {

@@ -39,7 +39,7 @@
                 <p class="-rotate-1 self-start font-main text-3xl text-lien">Moins de clics, plus de commits : c'est mon genre de stage.</p>
             </section>
 
-            <aside aria-labelledby="titre-site" class="flex flex-[1_1_300px] flex-col gap-4 self-start rounded-2xl border-2 border-encre bg-white p-6 shadow-petite">
+            <aside aria-labelledby="titre-site" class="flex flex-[1_1_300px] flex-col gap-4 self-start rounded-2xl border-2 border-encre bg-surface p-6 shadow-petite">
                 <h2 id="titre-site" class="font-titre text-[22px] font-extrabold">Comment ce site roule</h2>
                 <ul class="flex flex-col gap-2 text-sm leading-normal text-ardoise">
                     @foreach ([
@@ -70,7 +70,7 @@
             <h2 id="titre-liens" class="font-titre text-3xl font-extrabold">Où me trouver</h2>
             <ul class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
                 @foreach ([
-                        ['Courriel', 'ariane@adegiz.com', 'mailto:ariane@adegiz.com', 'bg-white'],
+                        ['Courriel', 'ariane@adegiz.com', 'mailto:ariane@adegiz.com', 'bg-surface'],
                         ['GitHub', 'ariane-de-guise', 'https://github.com/ariane-de-guise', 'bg-menthe'],
                         ['LinkedIn', 'Ariane De Guise', 'https://www.linkedin.com/in/ariane-de-guise-a52237455/', 'bg-lavande'],
                     ]

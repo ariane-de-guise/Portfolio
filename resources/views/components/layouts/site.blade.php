@@ -11,7 +11,18 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $titre }}</title>
         <meta name="description" content="{{ $description }}">
-        <meta name="theme-color" content="#e9f2ff">
+        <meta name="theme-color" content="#e9f2ff" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
+        <script>
+            (() => {
+                let choix = null;
+                try {
+                    choix = localStorage.getItem('theme');
+                } catch {}
+                const sombre = choix ? choix === 'sombre' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', sombre);
+            })();
+        </script>
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
