@@ -44,4 +44,4 @@ Le site tourne sur un VPS OVH derrière Cloudflare, Nginx et Let's Encrypt. Chaq
 
 ## À venir
 
-- Page d'accueil d'après la maquette « Autocollants » (direction E), avec Chatvardage en vedette
+- Grille des autres projets (« Le reste du tiroir ») et section de contact, d'après la maquette « Autocollants »
