@@ -42,7 +42,14 @@ class SecuriteTest extends TestCase
             ->assertStatus(500)
             ->assertHeader('Content-Security-Policy')
             ->assertSee('<style nonce=', false)
-            ->assertSee('· adegiz</title>', false);
+            ->assertSee('· adegiz</title>', false)
+            ->assertSee('<html lang="fr-CA">', false)
+            ->assertSee('Erreur du serveur');
+
+        $this->withUnencryptedCookie('langue', 'en')
+            ->get('/_erreur')
+            ->assertSee('<html lang="en-CA">', false)
+            ->assertSee('Server Error');
     }
 
     public function test_la_csp_autorise_seulement_le_script_et_le_style_de_la_page(): void
