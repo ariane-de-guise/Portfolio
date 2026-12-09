@@ -29,6 +29,13 @@ php artisan serve
 - Mineure si une fonctionnalité s'ajoute, correction si seuls des correctifs sont livrés.
 - Jamais de push direct ni de force push sur `develop` ou `main`.
 
+Ces règles sont imposées par deux règles de dépôt GitHub (Settings › Rules › Rulesets), sans contournement, même pour l'administratrice :
+
+| Règle de dépôt           | Cible             | Effet                                                                                                                                |
+| ------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Branches develop et main | `develop`, `main` | PR obligatoire ; checks `lint-test`, `deploiement` et `image` réussis ; discussions de revue résolues ; ni force push ni suppression |
+| Tags de version          | `refs/tags/v*`    | Un tag peut être créé, jamais déplacé ni supprimé                                                                                    |
+
 ## Code
 
 - **Aucun commentaire dans le code.** Seules les directives d'outils sont permises (`@phpstan-ignore`, `prettier-ignore`, etc.). Les explications vont dans le README, `docs/` ou ce fichier. Les migrations ne sont pas visées.
@@ -62,6 +69,8 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 - **Pas d'environnement de dev hébergé** : `develop` est validé par la CI seulement ; seule la production tourne sur le VPS. Le contenu d'un portfolio ne justifie pas une deuxième pile.
 - **Runners GitHub seulement** : aucun runner auto-hébergé. Le dépôt est public, et un runner persistant exécuterait le code de PR non fiables sur la machine qui reçoit ensuite les secrets de déploiement.
 - **Revue automatique par Claude seulement** : pas de relais Copilot ni Codex dans ce dépôt.
+- **Aucune approbation obligatoire dans les règles de dépôt** : le dépôt n'a qu'une contributrice, et GitHub refuse qu'on approuve sa propre PR. Les checks obligatoires et la revue de Claude en tiennent lieu. `claude-review` n'est pas un check obligatoire : il est sauté pour Dependabot et pour `develop` → `main`.
+- **Renommer un job de la CI demande de mettre à jour la règle « Branches develop et main »** : un check obligatoire qui n'existe plus bloque toutes les PR.
 - **`CLAUDE.md` renvoie à ce fichier** : une seule source de consignes pour tous les agents.
 - **Larastan au niveau `max`** : `config/` est analysé aussi ; un `env()` passé à une fonction qui attend une chaîne est converti explicitement (`(string) env(...)`) plutôt qu'exclu de l'analyse.
 - **`composer.json` exclu de Prettier** : Composer le réécrit avec son propre format à chaque `require`.
