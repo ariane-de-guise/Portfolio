@@ -116,17 +116,22 @@
     <dialog
         id="visionneuse"
         aria-label="{{ __('site.projet.image_agrandie') }}"
-        class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-[#0f2240]/85"
+        class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-4 pt-16 backdrop:bg-[#0b1322]/98 open:flex sm:p-10 sm:pt-16"
     >
-        <figure class="flex flex-col items-center gap-3">
-            <img data-visionneuse-image src="" alt="" class="max-h-[85vh] max-w-[95vw] rounded-2xl border-2 border-encre bg-nuage object-contain">
-            <figcaption data-visionneuse-legende class="max-w-[720px] text-center text-sm text-white"></figcaption>
+        <figure class="flex w-full flex-1 flex-col items-center justify-center gap-3">
+            <img
+                data-visionneuse-image
+                src=""
+                alt=""
+                class="block max-h-[calc(100dvh-11rem)] max-w-full rounded-2xl border-2 border-encre bg-nuage object-contain sm:max-h-[calc(100dvh-13rem)]"
+            >
+            <figcaption data-visionneuse-legende class="line-clamp-3 max-w-[720px] shrink-0 text-center text-sm text-white"></figcaption>
         </figure>
         <button
             type="button"
             data-visionneuse-fermer
             aria-label="{{ __('site.projet.fermer') }}"
-            class="absolute -top-4 -right-4 size-10 cursor-pointer rounded-full border-2 border-encre bg-surface text-lg font-bold text-encre shadow-autocollant"
+            class="fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border-2 border-encre bg-surface text-lg font-bold text-encre shadow-autocollant sm:top-5 sm:right-5"
         >
             ✕
         </button>
