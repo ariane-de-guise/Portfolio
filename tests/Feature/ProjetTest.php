@@ -27,7 +27,7 @@ class ProjetTest extends TestCase
                     ->get(route('projets.show', $projet['slug']))
                     ->assertOk()
                     ->assertSee('<html lang="'.$balise.'">', false)
-                    ->assertSee('<title>'.e($projet['nom']).' · adegiz</title>', false)
+                    ->assertSee('<title>'.e($projet['nom']).'</title>', false)
                     ->assertSee($projet['nom'])
                     ->assertSee($projet['accroche'])
                     ->assertSee('id="contact"', false);

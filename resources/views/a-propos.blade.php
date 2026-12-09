@@ -1,4 +1,4 @@
-<x-layouts.site :contact="false" :titre="__('site.a_propos.titre') . ' · adegiz'" :description="__('site.a_propos.description')">
+<x-layouts.site :contact="false" :titre="__('site.a_propos.titre')" :description="__('site.a_propos.description')">
     <article class="flex flex-col gap-14 pt-6 pb-24">
         <header class="flex flex-col gap-6">
             <div class="flex flex-wrap gap-3">

@@ -10,7 +10,7 @@ class AProposTest extends TestCase
     {
         $this->get(route('a-propos'))
             ->assertOk()
-            ->assertSee('<title>À propos · adegiz</title>', false)
+            ->assertSee('<title>À propos</title>', false)
             ->assertSee('Cégep Saint-Jean-sur-Richelieu')
             ->assertSee('31 mars au 25 mai 2027')
             ->assertSee('href="mailto:ariane@adegiz.com"', false)
@@ -24,7 +24,7 @@ class AProposTest extends TestCase
         $this->withCookie('langue', 'en')
             ->get(route('a-propos'))
             ->assertOk()
-            ->assertSee('<title>About · adegiz</title>', false)
+            ->assertSee('<title>About</title>', false)
             ->assertSee('March 31 to May 25, 2027')
             ->assertSee('Fewer clicks, more commits')
             ->assertSee('Where to find me');

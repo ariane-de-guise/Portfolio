@@ -11,6 +11,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $titre ?? __('site.titre') }}</title>
         <meta name="description" content="{{ $description ?? __('site.description') }}">
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="16x16 32x32 48x48">
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
         <meta name="theme-color" content="#e9f2ff" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
         <script>

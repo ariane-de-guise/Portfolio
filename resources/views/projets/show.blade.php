@@ -1,4 +1,4 @@
-<x-layouts.site :titre="$projet['nom'] . ' · adegiz'" :description="$projet['accroche']">
+<x-layouts.site :titre="$projet['nom']" :description="$projet['accroche']">
     <article class="flex flex-col gap-14 pt-6 pb-24">
         <header class="flex flex-col gap-6">
             <a href="{{ route('accueil') }}#projets" class="self-start text-sm font-semibold text-lien hover:underline">

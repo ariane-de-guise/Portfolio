@@ -16,7 +16,7 @@ class AccueilTest extends TestCase
     {
         $this->get(route('accueil'))
             ->assertSee('<html lang="fr-CA">', false)
-            ->assertSee('<title>Ariane De Guise · adegiz</title>', false)
+            ->assertSee('<title>adegiz</title>', false)
             ->assertSee('aria-label="adegiz, pour Ariane De Guise"', false)
             ->assertSee('De la PR à la prod, sans un clic.', false)
             ->assertSeeInOrder(['en route vers le DevOps', 'stage : 31 mars au 25 mai 2027', 'Montréal, Québec']);
