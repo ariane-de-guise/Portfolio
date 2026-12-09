@@ -62,7 +62,7 @@ if (visionneuse instanceof HTMLDialogElement) {
             }
 
             evenement.preventDefault();
-            image.src = lien.href;
+            image.src = lien.querySelector('img')?.currentSrc || lien.href;
             legende.textContent = lien.dataset.legende ?? '';
             visionneuse.showModal();
         });

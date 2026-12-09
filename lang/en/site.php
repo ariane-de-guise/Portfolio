@@ -57,7 +57,6 @@ return [
         'defis_note' => 'the interesting bits',
         'captures' => 'In pictures',
         'agrandir' => 'Enlarge the image',
-        'glisser' => '← swipe to see the whole image →',
         'image_agrandie' => 'Enlarged image',
         'fermer' => 'Close',
     ],

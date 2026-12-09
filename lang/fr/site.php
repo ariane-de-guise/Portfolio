@@ -57,7 +57,6 @@ return [
         'defis_note' => 'les bouts intéressants',
         'captures' => 'En images',
         'agrandir' => "Agrandir l'image",
-        'glisser' => "← glisse pour voir toute l'image →",
         'image_agrandie' => 'Image agrandie',
         'fermer' => 'Fermer',
     ],
