@@ -2,7 +2,7 @@
 
 return [
     'html_lang' => 'fr-CA',
-    'titre' => 'Ariane De Guise · adegiz',
+    'titre' => 'adegiz',
     'description' => 'Développeuse polyvalente en route vers le DevOps. Chatvardage, infra, CI/CD et le reste du tiroir.',
     'logo' => 'adegiz, pour Ariane De Guise',
 

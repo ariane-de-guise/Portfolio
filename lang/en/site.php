@@ -2,7 +2,7 @@
 
 return [
     'html_lang' => 'en-CA',
-    'titre' => 'Ariane De Guise · adegiz',
+    'titre' => 'adegiz',
     'description' => 'Versatile developer on the road to DevOps. Chatvardage, infra, CI/CD and the rest of the drawer.',
     'logo' => 'adegiz, for Ariane De Guise',
 
