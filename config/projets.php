@@ -9,7 +9,7 @@ return [
         'couleur' => 'bg-menthe',
         'accroche' => 'Une messagerie façon Discord sur ordinateur, web et Android, livrée en production par une CI/CD complète.',
         'contexte' => [
-            'Cours' => '420-5A6-ST',
+            'Cours' => '420-5A6-ST · Développement multiplateforme',
             'Session' => 'Automne 2026',
             'Équipe' => '6 personnes',
             'Mon rôle' => 'Déploiements et CI/CD',
@@ -54,7 +54,7 @@ return [
         'couleur' => 'bg-azur',
         'accroche' => 'Une app Android pour inventorier sa collection de cartes Pokémon, scanner ses cartes et suivre ses objectifs.',
         'contexte' => [
-            'Cours' => '420-5B6-ST',
+            'Cours' => '420-5B6-ST · Développement et implantation de projets',
             'Session' => 'Automne 2026',
             'Équipe' => '10 personnes, avec un client',
             'Mon rôle' => 'PO frontend et QA',
@@ -95,7 +95,7 @@ return [
         'couleur' => 'bg-menthe',
         'accroche' => 'Une app Android pour planifier ses entraînements, suivre ses sorties au GPS et protéger ses données.',
         'contexte' => [
-            'Cours' => 'Mobile 2',
+            'Cours' => '420-5C4-ST · Développement mobile avancé',
             'Session' => 'Automne 2026',
             'Équipe' => '3 personnes',
             'Mon rôle' => 'Données, rappels, traduction et accessibilité',
@@ -136,6 +136,8 @@ return [
         'couleur' => 'bg-lavande',
         'accroche' => "Des files d'attente d'urgence priorisées selon les symptômes, avec des accès propres à chaque rôle.",
         'contexte' => [
+            'Cours (équipe)' => '420-4B3-ST · Méthodes agiles',
+            'Cours (API)' => "420-4B4-ST · Services d'échange de données",
             'Session' => 'Hiver 2026',
             'Équipe' => "5 personnes, puis solo pour l'API",
         ],
@@ -175,6 +177,7 @@ return [
         'couleur' => 'bg-azur',
         'accroche' => 'Un serveur HTTP/1.1 écrit en C# à partir de sockets TCP, sans framework web.',
         'contexte' => [
+            'Cours' => '420-4A4-ST · Programmation réseaux',
             'Session' => 'Hiver 2026',
             'Équipe' => 'Solo',
         ],
@@ -211,7 +214,7 @@ return [
         'couleur' => 'bg-lavande',
         'accroche' => "Des fiches de personnage D&D 5e en ligne : création guidée, calculs automatiques et montée jusqu'au niveau 5.",
         'contexte' => [
-            'Cours' => '420-5B6-ST',
+            'Cours' => '420-5B6-ST · Développement et implantation de projets',
             'Session' => 'Automne 2026',
             'Équipe' => '6 personnes, avec un client',
             'Durée' => '7 semaines',
@@ -252,7 +255,7 @@ return [
         'couleur' => 'bg-menthe',
         'accroche' => "Un damier d'escape game sur ESP32, à capteurs magnétiques, piloté par un tableau de bord WebSocket sécurisé.",
         'contexte' => [
-            'Cours' => 'Objets connectés',
+            'Cours' => '420-5B4-ST · Objets connectés',
             'Session' => 'Automne 2026',
             'Équipe' => 'Solo',
         ],
@@ -295,7 +298,7 @@ return [
         'couleur' => 'bg-azur',
         'accroche' => 'Un jeu de cambriolage en ligne à deux joueurs dans le Louvre, avec un hôte qui fait autorité.',
         'contexte' => [
-            'Cours' => 'Programmation de jeux 3D',
+            'Cours' => '420-5A4-ST · Programmation de jeux 3D',
             'Session' => 'Automne 2026',
             'Équipe' => '5 personnes',
             'Mon rôle' => 'Multijoueur, déplacement, caméra, HUD',
@@ -335,7 +338,7 @@ return [
         'couleur' => 'bg-lavande',
         'accroche' => 'Un agent Python qui apprend à jouer au blackjack, évalué selon un protocole expérimental reproductible.',
         'contexte' => [
-            'Cours' => '420-5D4-ST',
+            'Cours' => '420-5D4-ST · Nouvelles technologies',
             'Session' => 'Automne 2026',
             'Équipe' => 'Solo',
         ],
