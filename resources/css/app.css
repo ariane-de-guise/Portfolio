@@ -40,6 +40,10 @@
         color-scheme: light;
     }
 
+    video::cue {
+        font-size: 65%;
+    }
+
     .dark {
         color-scheme: dark;
         --color-encre: #e3ebfb;
