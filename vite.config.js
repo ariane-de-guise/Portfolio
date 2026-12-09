@@ -9,8 +9,20 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Inter', {
+                    variable: '--police-texte',
                     weights: [400, 500, 600],
+                    preload: [{ weight: 400 }],
+                }),
+                bunny('Bricolage Grotesque', {
+                    variable: '--police-titre',
+                    weights: [600, 800],
+                    preload: [{ weight: 800 }],
+                }),
+                bunny('Caveat', {
+                    variable: '--police-main',
+                    weights: [600],
+                    preload: false,
                 }),
             ],
         }),

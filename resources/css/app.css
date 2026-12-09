@@ -2,10 +2,52 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../config/projets.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-sans: var(--police-texte), ui-sans-serif, system-ui, sans-serif;
+    --font-titre: var(--police-titre), ui-sans-serif, system-ui, sans-serif;
+    --font-main: var(--police-main), cursive;
+}
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    --color-encre: #0f2240;
+    --color-ardoise: #34476a;
+    --color-brume: #6b7fa6;
+    --color-ciel: #e9f2ff;
+    --color-nuage: #d3e3ff;
+    --color-surface: #ffffff;
+    --color-azur: #9ed8ff;
+    --color-menthe: #6ee7c5;
+    --color-lavande: #c4b5fd;
+    --color-bleu: #2b59ff;
+    --color-lien: #1e44d8;
+    --color-ombre: #0f2240;
+
+    --shadow-autocollant: 3px 3px 0 var(--color-ombre);
+    --shadow-petite: 4px 4px 0 var(--color-ombre);
+    --shadow-carte: 6px 6px 0 var(--color-ombre);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+        --color-encre: #e3ebfb;
+        --color-ardoise: #a9b8d6;
+        --color-brume: #8396bd;
+        --color-ciel: #0b1322;
+        --color-nuage: #172339;
+        --color-surface: #111b2f;
+        --color-azur: #17496e;
+        --color-menthe: #0f5b4b;
+        --color-lavande: #3c2f70;
+        --color-lien: #93b4ff;
+        --color-ombre: #6f8fe0;
+    }
 }
