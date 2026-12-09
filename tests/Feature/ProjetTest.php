@@ -23,7 +23,7 @@ class ProjetTest extends TestCase
                 $this->assertIsArray($projet['liens']);
                 $this->assertNotEmpty($projet['description']);
 
-                $reponse = $this->withCookie('langue', $langue)
+                $reponse = $this->withUnencryptedCookie('langue', $langue)
                     ->get(route('projets.show', $projet['slug']))
                     ->assertOk()
                     ->assertSee('<html lang="'.$balise.'">', false)

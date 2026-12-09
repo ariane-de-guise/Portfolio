@@ -30,12 +30,12 @@ class LangueTest extends TestCase
     public function test_le_choix_enregistre_l_emporte_sur_le_navigateur(): void
     {
         $this->withHeader('Accept-Language', 'en-US')
-            ->withCookie('langue', 'fr')
+            ->withUnencryptedCookie('langue', 'fr')
             ->get(route('accueil'))
             ->assertSee('<html lang="fr-CA">', false);
 
         $this->withHeader('Accept-Language', 'en-US')
-            ->withCookie('langue', 'xx')
+            ->withUnencryptedCookie('langue', 'xx')
             ->get(route('accueil'))
             ->assertSee('<html lang="en-CA">', false);
     }
@@ -47,7 +47,7 @@ class LangueTest extends TestCase
         $this->withHeader('Referer', $page)
             ->get(route('langue', 'en'))
             ->assertRedirect($page)
-            ->assertCookie('langue', 'en');
+            ->assertPlainCookie('langue', 'en');
     }
 
     public function test_le_bouton_ne_redirige_pas_hors_du_site(): void
@@ -55,7 +55,21 @@ class LangueTest extends TestCase
         $this->withHeader('Referer', 'https://exemple.test/ailleurs')
             ->get(route('langue', 'fr'))
             ->assertRedirect(route('accueil'))
-            ->assertCookie('langue', 'fr');
+            ->assertPlainCookie('langue', 'fr');
+    }
+
+    public function test_la_page_404_suit_la_langue_du_visiteur(): void
+    {
+        $this->withUnencryptedCookie('langue', 'en')
+            ->get('/nulle-part')
+            ->assertNotFound()
+            ->assertSee('<html lang="en-CA">', false)
+            ->assertSee('Page not found');
+
+        $this->withHeader('Accept-Language', 'en-US')
+            ->withUnencryptedCookie('langue', 'fr')
+            ->get('/nulle-part')
+            ->assertSee('Page introuvable');
     }
 
     public function test_une_langue_inconnue_donne_404(): void

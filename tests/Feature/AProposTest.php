@@ -21,7 +21,7 @@ class AProposTest extends TestCase
 
     public function test_la_page_a_propos_existe_en_anglais(): void
     {
-        $this->withCookie('langue', 'en')
+        $this->withUnencryptedCookie('langue', 'en')
             ->get(route('a-propos'))
             ->assertOk()
             ->assertSee('<title>About</title>', false)
