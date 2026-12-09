@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Vite;
 use Tests\TestCase;
 
 class SecuriteTest extends TestCase
@@ -81,7 +82,10 @@ class SecuriteTest extends TestCase
 
     public function test_pas_de_csp_avec_le_serveur_vite_de_developpement(): void
     {
-        File::put(public_path('hot'), 'http://localhost:5173');
+        $chaud = storage_path('framework/testing-hot');
+        File::ensureDirectoryExists(dirname($chaud));
+        File::put($chaud, 'http://localhost:5173');
+        Vite::useHotFile($chaud);
 
         try {
             $this->get(route('accueil'))
@@ -89,7 +93,32 @@ class SecuriteTest extends TestCase
                 ->assertHeaderMissing('Content-Security-Policy')
                 ->assertHeader('X-Content-Type-Options', 'nosniff');
         } finally {
-            File::delete(public_path('hot'));
+            File::delete($chaud);
+        }
+    }
+
+    public function test_une_methode_refusee_a_aussi_une_page_compatible(): void
+    {
+        $this->post(route('accueil'))
+            ->assertStatus(405)
+            ->assertHeader('Content-Security-Policy')
+            ->assertSee('<style nonce=', false)
+            ->assertSee('Erreur');
+    }
+
+    public function test_le_mode_maintenance_garde_les_en_tetes_et_la_langue(): void
+    {
+        $this->app->maintenanceMode()->activate([]);
+
+        try {
+            $this->withUnencryptedCookie('langue', 'en')
+                ->get(route('accueil'))
+                ->assertStatus(503)
+                ->assertHeader('Content-Security-Policy')
+                ->assertHeader('X-Frame-Options', 'DENY')
+                ->assertSee('<html lang="en-CA">', false);
+        } finally {
+            $this->app->maintenanceMode()->deactivate();
         }
     }
 
