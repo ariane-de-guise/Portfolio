@@ -34,6 +34,9 @@ return [
             ['Plus de quota ? Pas de panique', "À court de minutes GitHub Actions, j'ai monté nos propres runners : isolés de la production, et activables dépôt par dépôt avec une simple variable."],
             ['Un premier démarrage sans préparation', 'Au premier docker compose up, 15 secrets aléatoires sont générés, et chaque conteneur ne reçoit que ses propres variables.'],
         ],
+        'liens' => [
+            ['Dépôts sur GitHub', 'https://github.com/Chatvardage'],
+        ],
         'captures' => [
             ['image' => 'chatvardage.webp', 'legende' => 'La même conversation privée sur ordinateur et sur Android, synchronisée en temps réel.'],
             ['image' => 'chatvardage-installer.webp', 'legende' => "Le site de téléchargement détecte Android et propose l'APK, à côté de la connexion du client de bureau."],
@@ -74,6 +77,9 @@ return [
             ["Avancer avant l'API", "J'ai d'abord bâti le frontend sur des réponses simulées conformes aux contrats d'API, puis je l'ai branché sur chaque version du backend, de la v0.2.0 à la v0.3.3."],
             ['Une release qui ne triche pas', "La session est conservée chiffrée sur l'appareil, l'APK release est signé avec une clé hors dépôt, et les données simulées sont forcées à off en release."],
         ],
+        'liens' => [
+            ['Dépôts sur GitHub', 'https://github.com/Pokeledger'],
+        ],
         'captures' => [
             ['image' => 'pokeledger.webp', 'legende' => 'Collection, fiche de carte, objectifs et statistiques : quatre écrans de la version de démonstration, avec des données fictives.'],
             ['image' => 'pokeledger-1.webp', 'legende' => "L'inventaire de la collection, regroupé par extension, avec les quantités possédées par finition."],
@@ -111,6 +117,9 @@ return [
             ['Migrer sans rien perdre', "J'ai fait évoluer le schéma Room avec des migrations, sans perdre les données déjà enregistrées."],
             ['Des rappels en arrière-plan', "J'ai programmé les rappels de séance avec WorkManager, en gérant la demande de permission de notification."],
             ['Pour tout le monde', "J'ai rendu l'application traduisible et accessible."],
+        ],
+        'liens' => [
+            ['Code sur GitHub', 'https://github.com/ariane-de-guise/Apex'],
         ],
         'captures' => [
             ['image' => 'apex.webp', 'legende' => "Tableau de bord, entraînements, suivi GPS et fiche de séance : quatre écrans d'Apex, avec des séances fictives."],
@@ -266,6 +275,9 @@ return [
             ['Des en-têtes de sécurité', 'La page est servie avec une CSP, X-Frame-Options: DENY et nosniff. La limite restante, du HTTP sans TLS, est documentée.'],
             ['Du code en composants', 'Le code est découpé en composants : plateau, LEDs, quiz sans matériel, partie, réseau et tableau de bord.'],
         ],
+        'liens' => [
+            ['Code sur GitHub', 'https://github.com/ariane-de-guise/Le-Damier'],
+        ],
         'captures' => [
             ['image' => 'damier-bon-coup.webp', 'legende' => "Le bon coup est joué : la LED verte s'allume sur le plateau et sur le tableau de bord."],
             ['image' => 'damier-boite.webp', 'legende' => 'La boîte : un plateau de 4 × 4 cases, une LED verte et une LED rouge dans le cadre, et le câble USB qui alimente l\'ESP32 caché à l\'intérieur.'],
@@ -306,6 +318,9 @@ return [
             ['Les cas réseau', "Un joueur en trop ou en retard est refusé, une déconnexion donne la victoire à l'autre, et les deux joueurs partagent la même graine aléatoire."],
             ['Travail d\'équipe', "Gitflow avec des branches feature/ et des PR revues, et un usage de l'IA journalisé."],
         ],
+        'liens' => [
+            ['Code sur GitHub', 'https://github.com/ariane-de-guise/Monet-Monet-Monet'],
+        ],
         'captures' => [
             ['image' => 'monet-1.webp', 'legende' => "Le voleur traverse une salle du musée sous l'œil des caméras de surveillance, avec la minuterie, le butin et la mini-carte à l'écran."],
             ['image' => 'monet-2.webp', 'legende' => 'Un garde intercepte le voleur, qui reste immobilisé quelques secondes.'],
@@ -340,6 +355,9 @@ return [
             ['Des expériences reproductibles', 'Graines dérivées par phase, modèle figé pendant la mesure et empreintes SHA-256 de tout ce qui compte.'],
             ['Mesurer honnêtement', "Les configurations sont comparées par répétition, avec moyenne et écart-type. Le Q-learning bat le départ Monte-Carlo, mais aucun agent ne bat nettement le joueur qui s'arrête à 17."],
             ['Tout noter', 'Chaque décision, commande et preuve est consignée dans un journal.'],
+        ],
+        'liens' => [
+            ['Code sur GitHub', 'https://github.com/ariane-de-guise/Blackjack'],
         ],
         'captures' => [
             ['image' => 'blackjack.webp', 'legende' => "Taux de victoire de quatre configurations selon le nombre de mains d'entraînement : autour de 40 %."],

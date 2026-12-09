@@ -16,7 +16,7 @@ class AProposTest extends TestCase
             ->assertSee('href="mailto:ariane@adegiz.com"', false)
             ->assertSee('href="https://github.com/ariane-de-guise"', false)
             ->assertSee('href="https://www.linkedin.com/in/ariane-de-guise-a52237455/"', false)
-            ->assertSee('href="https://github.com/ariane-de-guise/portfolio"', false);
+            ->assertSee('href="https://github.com/ariane-de-guise/Portfolio"', false);
     }
 
     public function test_la_page_a_propos_n_affiche_pas_le_bloc_de_contact(): void
