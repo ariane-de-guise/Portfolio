@@ -184,11 +184,10 @@ return [
         'technos' => ['C#', '.NET', 'TcpListener', 'async/await', 'HTML', 'CSS', 'JavaScript', 'netcat'],
         'defis' => [
             ['Le protocole à la main', "J'ai implémenté l'analyse de la ligne de requête, des en-têtes et du corps, et le rejet des requêtes mal formées avec un 400."],
-            ['Expliquer son code', "J'ai documenté l'architecture avec la documentation XML de C# et une vidéo de démonstration."],
+            ['Expliquer son code', "J'ai documenté l'architecture avec la documentation XML de C#."],
         ],
         'liens' => [
             ['Code sur GitHub', 'https://github.com/ariane-de-guise/Custom-HTTP-Protocol'],
-            ['Vidéo de démo', 'https://youtu.be/Cy-EbvorUQ0'],
         ],
         'captures' => [
             ['image' => 'http-1.webp', 'legende' => 'La liste des messages servie en HTML par le serveur fait main, dans un navigateur.'],
