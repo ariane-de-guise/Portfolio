@@ -2,6 +2,7 @@
 
 @php([$largeur, $hauteur] = getimagesize(public_path('images/projets/' . $capture['image'])) ?: [null, null])
 @php($source = asset('images/projets/' . $capture['image']))
+@php($identifiant = 'legende-' . pathinfo($capture['image'], PATHINFO_FILENAME))
 
 <figure class="flex flex-col gap-3">
     <a
@@ -9,6 +10,7 @@
         data-agrandir
         data-legende="{{ $capture['legende'] }}"
         aria-label="Agrandir l'image"
+        aria-describedby="{{ $identifiant }}"
         class="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
     >
         <img
@@ -25,5 +27,5 @@
             ])
         >
     </a>
-    <figcaption class="text-sm text-ardoise">{{ $capture['legende'] }}</figcaption>
+    <figcaption id="{{ $identifiant }}" class="text-sm text-ardoise">{{ $capture['legende'] }}</figcaption>
 </figure>
