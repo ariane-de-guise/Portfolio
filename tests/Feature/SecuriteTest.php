@@ -1,0 +1,71 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class SecuriteTest extends TestCase
+{
+    public function test_chaque_page_porte_les_en_tetes_de_securite(): void
+    {
+        foreach ([route('accueil'), route('a-propos'), route('projets.show', 'le-damier')] as $adresse) {
+            $this->get($adresse)
+                ->assertOk()
+                ->assertHeader('X-Content-Type-Options', 'nosniff')
+                ->assertHeader('X-Frame-Options', 'DENY')
+                ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+                ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
+                ->assertHeader('Permissions-Policy')
+                ->assertHeaderMissing('Strict-Transport-Security');
+        }
+    }
+
+    public function test_la_csp_autorise_seulement_le_script_et_le_style_de_la_page(): void
+    {
+        $reponse = $this->get(route('accueil'));
+        $csp = (string) $reponse->headers->get('Content-Security-Policy');
+
+        $this->assertMatchesRegularExpression("/script-src 'self' 'nonce-([A-Za-z0-9]{40})'/", $csp);
+        $nonce = $this->noncede($csp);
+
+        $this->assertStringContainsString("style-src 'self' 'nonce-$nonce'", $csp);
+        $this->assertStringContainsString("frame-ancestors 'none'", $csp);
+        $this->assertStringContainsString("object-src 'none'", $csp);
+        $this->assertStringNotContainsString('unsafe-inline', $csp);
+
+        $reponse
+            ->assertSee('<script nonce="'.$nonce.'">', false)
+            ->assertSee('<style nonce="'.$nonce.'">', false);
+
+        $this->assertNotSame($nonce, $this->noncede($this->get(route('accueil'))->headers->get('Content-Security-Policy')));
+    }
+
+    public function test_hsts_seulement_en_https(): void
+    {
+        $this->withHeader('X-Forwarded-Proto', 'https')
+            ->get(route('accueil'))
+            ->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+
+    public function test_pas_de_csp_avec_le_serveur_vite_de_developpement(): void
+    {
+        File::put(public_path('hot'), 'http://localhost:5173');
+
+        try {
+            $this->get(route('accueil'))
+                ->assertOk()
+                ->assertHeaderMissing('Content-Security-Policy')
+                ->assertHeader('X-Content-Type-Options', 'nosniff');
+        } finally {
+            File::delete(public_path('hot'));
+        }
+    }
+
+    private function noncede(?string $csp): string
+    {
+        preg_match("/'nonce-([A-Za-z0-9]{40})'/", (string) $csp, $trouve);
+
+        return $trouve[1] ?? '';
+    }
+}

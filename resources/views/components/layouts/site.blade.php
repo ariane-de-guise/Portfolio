@@ -16,7 +16,7 @@
         <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
         <meta name="theme-color" content="#e9f2ff" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
-        <script>
+        <script nonce="{{ Vite::cspNonce() }}">
             (() => {
                 let choix = null;
                 try {
