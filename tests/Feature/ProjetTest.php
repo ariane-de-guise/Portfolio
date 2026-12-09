@@ -54,15 +54,19 @@ class ProjetTest extends TestCase
         }
     }
 
-    public function test_seules_les_images_tres_larges_defilent_sur_telephone(): void
+    public function test_les_images_larges_ont_une_version_telephone(): void
     {
         $this->get(route('projets.show', 'le-damier'))
-            ->assertSee("← glisse pour voir toute l'image →")
-            ->assertSee('min-w-[660px]', false);
-
-        $this->get(route('projets.show', 'http-fait-main'))
-            ->assertDontSee("← glisse pour voir toute l'image →")
+            ->assertSee('<source', false)
+            ->assertSee('media="(max-width: 639px)"', false)
+            ->assertSee('srcset="'.asset('images/projets/damier-bon-coup-telephone.webp').'"', false)
             ->assertDontSee('min-w-[660px]', false);
+
+        $this->get(route('projets.show', 'http-fait-main'))->assertDontSee('<source', false);
+
+        foreach (glob(public_path('images/projets/*-telephone.webp')) ?: [] as $telephone) {
+            $this->assertFileExists(str_replace('-telephone.webp', '.webp', $telephone));
+        }
     }
 
     public function test_les_slugs_sont_uniques(): void

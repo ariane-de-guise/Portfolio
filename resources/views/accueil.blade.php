@@ -34,13 +34,21 @@
             <article
                 class="flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-[20px] border-2 border-encre bg-surface shadow-carte"
             >
-                <img
-                    src="{{ asset('images/projets/chatvardage.webp') }}"
-                    alt="{{ __('site.accueil.chatvardage_image') }}"
-                    width="1600"
-                    height="770"
-                    class="w-full border-b-2 border-encre bg-nuage"
-                >
+                <picture>
+                    <source
+                        media="(max-width: 639px)"
+                        srcset="{{ asset('images/projets/chatvardage-telephone.webp') }}"
+                        width="1000"
+                        height="1481"
+                    >
+                    <img
+                        src="{{ asset('images/projets/chatvardage.webp') }}"
+                        alt="{{ __('site.accueil.chatvardage_image') }}"
+                        width="1600"
+                        height="770"
+                        class="block h-auto w-full border-b-2 border-encre bg-nuage"
+                    >
+                </picture>
 
                 <div class="flex flex-col gap-5 border-b-2 border-encre bg-nuage p-5 sm:p-8">
                     <p class="-rotate-2 font-main text-2xl text-lien">{{ __('site.accueil.trajet') }}</p>
