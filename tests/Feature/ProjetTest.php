@@ -54,6 +54,17 @@ class ProjetTest extends TestCase
         }
     }
 
+    public function test_seules_les_images_tres_larges_defilent_sur_telephone(): void
+    {
+        $this->get(route('projets.show', 'le-damier'))
+            ->assertSee("← glisse pour voir toute l'image →")
+            ->assertSee('min-w-[660px]', false);
+
+        $this->get(route('projets.show', 'http-fait-main'))
+            ->assertDontSee("← glisse pour voir toute l'image →")
+            ->assertDontSee('min-w-[660px]', false);
+    }
+
     public function test_les_slugs_sont_uniques(): void
     {
         $slugs = collect(config()->array('projets'))->pluck('slug');
