@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Catalogue;
 use Tests\TestCase;
 
 class AccueilTest extends TestCase
@@ -35,18 +36,38 @@ class AccueilTest extends TestCase
     {
         $reponse = $this->get(route('accueil'))->assertSee('id="projets"', false);
 
-        $projets = config()->array('projets');
+        $projets = app(Catalogue::class)->tous();
         $this->assertNotEmpty($projets);
 
-        foreach (array_keys($projets) as $index) {
-            if (config("projets.$index.vedette") === true) {
+        foreach ($projets as $projet) {
+            $this->assertIsString($projet['nom']);
+            $this->assertIsString($projet['slug']);
+
+            if ($projet['vedette'] === true) {
+                $reponse->assertDontSee('<h3 class="font-titre text-[22px] font-extrabold">'.$projet['nom'].'</h3>', false);
+
                 continue;
             }
 
             $reponse
-                ->assertSee(config()->string("projets.$index.nom"))
-                ->assertSee('href="'.route('projets.show', config()->string("projets.$index.slug")).'"', false);
+                ->assertSee($projet['nom'])
+                ->assertSee('href="'.route('projets.show', $projet['slug']).'"', false);
         }
+    }
+
+    public function test_l_accueil_existe_en_anglais(): void
+    {
+        $this->withHeader('Accept-Language', 'en-CA,en;q=0.9')
+            ->get(route('accueil'))
+            ->assertOk()
+            ->assertSee('<html lang="en-CA">', false)
+            ->assertSee('From PR to prod, without a single click.')
+            ->assertSeeInOrder(['on the road to DevOps', 'internship: March 31 to May 25, 2027', 'Montréal, Québec'])
+            ->assertSeeInOrder(['merged PR', 'CI + Trivy', 'dev', 'merge into main', 'backup', 'prod'])
+            ->assertSee('The rest of the drawer')
+            ->assertSee('Talk infra?')
+            ->assertSee('Medical triage')
+            ->assertDontSee('Le reste du tiroir');
     }
 
     public function test_le_contact_donne_courriel_github_et_linkedin(): void

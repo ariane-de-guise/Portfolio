@@ -4,8 +4,8 @@
     class="mb-16 flex scroll-mt-6 flex-wrap items-center justify-between gap-6 rounded-3xl border-2 border-encre bg-bleu p-8 text-white shadow-carte sm:p-12"
 >
     <div class="flex flex-col gap-2">
-        <h2 id="titre-contact" class="font-titre text-3xl font-extrabold sm:text-[40px]">On jase infra ?</h2>
-        <p class="text-base text-[#e4ebff]">Je réponds plus vite qu'un health check.</p>
+        <h2 id="titre-contact" class="font-titre text-3xl font-extrabold sm:text-[40px]">{{ __('site.contact.titre') }}</h2>
+        <p class="text-base text-[#e4ebff]">{{ __('site.contact.sous_titre') }}</p>
     </div>
     <ul class="flex flex-wrap gap-3 font-semibold">
         @foreach ([

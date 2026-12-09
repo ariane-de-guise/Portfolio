@@ -45,5 +45,6 @@ Le site tourne sur un VPS OVH derrière Cloudflare, Nginx et Let's Encrypt. Chaq
 ## Contenu
 
 - Accueil : Chatvardage en vedette, puis la grille des autres projets.
-- Une page par projet (`/projets/{slug}`), avec contexte, rôle, technos, défis et captures légendées. Le contenu est dans `config/projets.php`.
+- Une page par projet (`/projets/{slug}`), avec contexte, rôle, technos, défis et captures légendées. Structure dans `config/projets.php`, texte dans `lang/{fr,en}/projets.php`.
 - À propos (`/a-propos`) : présentation et liens.
+- En français et en anglais (langue du navigateur ou bouton), en clair ou en sombre (préférence du système ou bouton).

@@ -2,7 +2,7 @@
     <article class="flex flex-col gap-14 pt-6 pb-24">
         <header class="flex flex-col gap-6">
             <a href="{{ route('accueil') }}#projets" class="self-start text-sm font-semibold text-lien hover:underline">
-                ← Tous les projets
+                {{ __('site.projet.tous') }}
             </a>
 
             <span
@@ -51,13 +51,13 @@
 
         <div class="flex flex-wrap gap-10">
             <section aria-labelledby="titre-description" class="flex min-w-0 flex-[999_1_520px] flex-col gap-4">
-                <h2 id="titre-description" class="font-titre text-3xl font-extrabold">Le projet</h2>
+                <h2 id="titre-description" class="font-titre text-3xl font-extrabold">{{ __('site.projet.description') }}</h2>
                 @foreach ($projet['description'] as $paragraphe)
                     <p class="text-[17px] leading-relaxed text-ardoise">{{ $paragraphe }}</p>
                 @endforeach
 
                 @if (! empty($projet['fonctionnalites']))
-                    <h3 class="pt-4 font-titre text-[22px] font-extrabold">Ce que ça fait</h3>
+                    <h3 class="pt-4 font-titre text-[22px] font-extrabold">{{ __('site.projet.fonctionnalites') }}</h3>
                     <ul class="flex flex-col gap-2">
                         @foreach ($projet['fonctionnalites'] as $fonctionnalite)
                             <li class="flex gap-3 text-[17px] leading-relaxed text-ardoise">
@@ -70,7 +70,7 @@
             </section>
 
             <aside aria-labelledby="titre-technos" class="flex flex-[1_1_280px] flex-col gap-4">
-                <h2 id="titre-technos" class="font-titre text-[22px] font-extrabold">Sous le capot</h2>
+                <h2 id="titre-technos" class="font-titre text-[22px] font-extrabold">{{ __('site.projet.technos') }}</h2>
                 <ul class="flex flex-wrap gap-2">
                     @foreach ($projet['technos'] as $techno)
                         <li class="rounded-lg border-2 border-encre bg-surface px-3 py-1.5 text-sm font-medium">{{ $techno }}</li>
@@ -82,8 +82,8 @@
         @if (! empty($projet['defis']))
             <section aria-labelledby="titre-defis" class="flex flex-col gap-6">
                 <div class="flex flex-wrap items-baseline gap-4">
-                    <h2 id="titre-defis" class="font-titre text-3xl font-extrabold">Ce que j'en retiens</h2>
-                    <span class="-rotate-2 font-main text-2xl text-lien" aria-hidden="true">les bouts intéressants</span>
+                    <h2 id="titre-defis" class="font-titre text-3xl font-extrabold">{{ __('site.projet.defis') }}</h2>
+                    <span class="-rotate-2 font-main text-2xl text-lien" aria-hidden="true">{{ __('site.projet.defis_note') }}</span>
                 </div>
                 <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
                     @foreach ($projet['defis'] as [$titre, $texte])
@@ -103,7 +103,7 @@
 
         @if (count($projet['captures'] ?? []) > 1)
             <section aria-labelledby="titre-captures" class="flex flex-col gap-6">
-                <h2 id="titre-captures" class="font-titre text-3xl font-extrabold">En images</h2>
+                <h2 id="titre-captures" class="font-titre text-3xl font-extrabold">{{ __('site.projet.captures') }}</h2>
                 <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,400px),1fr))] gap-6">
                     @foreach (array_slice($projet['captures'], 1) as $capture)
                         <x-capture :capture="$capture" />
@@ -115,7 +115,7 @@
 
     <dialog
         id="visionneuse"
-        aria-label="Image agrandie"
+        aria-label="{{ __('site.projet.image_agrandie') }}"
         class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-[#0f2240]/85"
     >
         <figure class="flex flex-col items-center gap-3">
@@ -125,7 +125,7 @@
         <button
             type="button"
             data-visionneuse-fermer
-            aria-label="Fermer"
+            aria-label="{{ __('site.projet.fermer') }}"
             class="absolute -top-4 -right-4 size-10 cursor-pointer rounded-full border-2 border-encre bg-surface text-lg font-bold text-encre shadow-autocollant"
         >
             ✕

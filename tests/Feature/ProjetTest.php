@@ -2,36 +2,54 @@
 
 namespace Tests\Feature;
 
+use App\Support\Catalogue;
+use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
 class ProjetTest extends TestCase
 {
-    public function test_chaque_projet_a_sa_page(): void
+    public function test_chaque_projet_a_sa_page_dans_chaque_langue(): void
     {
-        $projets = config()->array('projets');
-        $this->assertNotEmpty($projets);
+        foreach (['fr' => 'fr-CA', 'en' => 'en-CA'] as $langue => $balise) {
+            App::setLocale($langue);
+            $projets = app(Catalogue::class)->tous();
+            $this->assertNotEmpty($projets);
 
-        foreach (array_keys($projets) as $index) {
-            $nom = config()->string("projets.$index.nom");
+            foreach ($projets as $projet) {
+                $this->assertIsString($projet['nom']);
+                $this->assertIsString($projet['slug']);
+                $this->assertIsString($projet['accroche']);
+                $this->assertIsArray($projet['captures']);
+                $this->assertIsArray($projet['liens']);
+                $this->assertNotEmpty($projet['description']);
 
-            $reponse = $this->get(route('projets.show', config()->string("projets.$index.slug")))
-                ->assertOk()
-                ->assertSee('<title>'.e($nom).' · adegiz</title>', false)
-                ->assertSee($nom)
-                ->assertSee(config()->string("projets.$index.accroche"))
-                ->assertSee('id="contact"', false);
+                $reponse = $this->withCookie('langue', $langue)
+                    ->get(route('projets.show', $projet['slug']))
+                    ->assertOk()
+                    ->assertSee('<html lang="'.$balise.'">', false)
+                    ->assertSee('<title>'.e($projet['nom']).' · adegiz</title>', false)
+                    ->assertSee($projet['nom'])
+                    ->assertSee($projet['accroche'])
+                    ->assertSee('id="contact"', false);
 
-            foreach (config()->array("projets.$index.captures", []) as $numero => $capture) {
-                $image = config()->string("projets.$index.captures.$numero.image");
-                $this->assertFileExists(public_path('images/projets/'.$image));
-                $reponse
-                    ->assertSee('href="'.asset('images/projets/'.$image).'"', false)
-                    ->assertSee('id="visionneuse"', false)
-                    ->assertSee(config()->string("projets.$index.captures.$numero.legende"));
-            }
+                foreach ($projet['captures'] as $capture) {
+                    $this->assertIsArray($capture);
+                    $this->assertIsString($capture['image']);
+                    $this->assertIsString($capture['legende']);
+                    $this->assertNotSame('', $capture['legende']);
+                    $this->assertFileExists(public_path('images/projets/'.$capture['image']));
+                    $reponse
+                        ->assertSee('href="'.asset('images/projets/'.$capture['image']).'"', false)
+                        ->assertSee('id="visionneuse"', false)
+                        ->assertSee($capture['legende']);
+                }
 
-            foreach (array_keys(config()->array("projets.$index.liens", [])) as $numero) {
-                $reponse->assertSee('href="'.config()->string("projets.$index.liens.$numero.1").'"', false);
+                foreach ($projet['liens'] as $lien) {
+                    $this->assertIsArray($lien);
+                    $this->assertIsString($lien[0]);
+                    $this->assertIsString($lien[1]);
+                    $reponse->assertSee($lien[0])->assertSee('href="'.$lien[1].'"', false);
+                }
             }
         }
     }

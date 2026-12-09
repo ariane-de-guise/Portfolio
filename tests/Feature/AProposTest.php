@@ -19,6 +19,17 @@ class AProposTest extends TestCase
             ->assertSee('href="https://github.com/ariane-de-guise/Portfolio"', false);
     }
 
+    public function test_la_page_a_propos_existe_en_anglais(): void
+    {
+        $this->withCookie('langue', 'en')
+            ->get(route('a-propos'))
+            ->assertOk()
+            ->assertSee('<title>About · adegiz</title>', false)
+            ->assertSee('March 31 to May 25, 2027')
+            ->assertSee('Fewer clicks, more commits')
+            ->assertSee('Where to find me');
+    }
+
     public function test_la_page_a_propos_n_affiche_pas_le_bloc_de_contact(): void
     {
         $this->get(route('a-propos'))->assertDontSee('id="contact"', false);

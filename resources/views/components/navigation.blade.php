@@ -3,14 +3,14 @@
 
     <div class="flex flex-wrap items-center gap-6 text-[15px] font-medium">
         <a href="{{ route('projets.show', 'chatvardage') }}" class="text-encre no-underline hover:text-lien">Chatvardage</a>
-        <a href="{{ route('accueil') }}#projets" class="text-encre no-underline hover:text-lien">Projets</a>
+        <a href="{{ route('accueil') }}#projets" class="text-encre no-underline hover:text-lien">{{ __('site.nav.projets') }}</a>
         <button
             type="button"
             hidden
             data-theme-bascule
-            aria-label="Passer au thème sombre"
-            data-libelle-clair="Passer au thème clair"
-            data-libelle-sombre="Passer au thème sombre"
+            aria-label="{{ __('site.nav.theme_sombre') }}"
+            data-libelle-clair="{{ __('site.nav.theme_clair') }}"
+            data-libelle-sombre="{{ __('site.nav.theme_sombre') }}"
             class="grid size-10 cursor-pointer place-items-center rounded-full border-2 border-encre bg-surface text-encre shadow-autocollant transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre"
         >
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -22,10 +22,19 @@
             </svg>
         </button>
         <a
+            href="{{ route('langue', __('site.nav.autre_langue')) }}"
+            hreflang="{{ __('site.nav.autre_langue') }}"
+            lang="{{ __('site.nav.autre_langue') }}"
+            aria-label="{{ __('site.nav.autre_langue_aria') }}"
+            class="grid size-10 place-items-center rounded-full border-2 border-encre bg-surface text-sm font-bold text-encre no-underline shadow-autocollant transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre"
+        >
+            {{ __('site.nav.autre_langue_libelle') }}
+        </a>
+        <a
             href="{{ route('a-propos') }}"
             class="rounded-xl border-2 border-encre bg-bleu px-4 py-2 font-semibold text-white no-underline shadow-autocollant transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre"
         >
-            À propos
+            {{ __('site.nav.a_propos') }}
         </a>
     </div>
 </nav>
