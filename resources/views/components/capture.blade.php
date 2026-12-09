@@ -1,0 +1,25 @@
+@props(['capture', 'grande' => false])
+
+@php($source = asset('images/projets/' . $capture['image']))
+
+<figure class="flex flex-col gap-3">
+    <a
+        href="{{ $source }}"
+        data-agrandir
+        data-legende="{{ $capture['legende'] }}"
+        aria-label="Agrandir : {{ $capture['legende'] }}"
+        class="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
+    >
+        <img
+            src="{{ $source }}"
+            alt="{{ $capture['legende'] }}"
+            decoding="async"
+            @class([
+                'w-full border-2 border-encre bg-nuage transition group-hover:-translate-y-1',
+                'rounded-[20px] shadow-carte' => $grande,
+                'max-h-[480px] rounded-2xl object-contain shadow-petite group-hover:shadow-carte' => ! $grande,
+            ])
+        >
+    </a>
+    <figcaption class="text-sm text-ardoise">{{ $capture['legende'] }}</figcaption>
+</figure>

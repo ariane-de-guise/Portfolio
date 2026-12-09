@@ -42,6 +42,8 @@ docker run --rm -p 8080:8080 -e APP_KEY="base64:$(openssl rand -base64 32)" -e S
 
 Le site tourne sur un VPS OVH derrière Cloudflare, Nginx et Let's Encrypt. Chaque fusion dans `main` est déployée automatiquement par digest, avec vérification HTTPS et retour arrière en cas d'échec. Préparation du serveur, CD et fichiers utilisés : [`docs/deploiement.md`](docs/deploiement.md).
 
-## À venir
+## Contenu
 
-- Grille des autres projets (« Le reste du tiroir ») et section de contact, d'après la maquette « Autocollants »
+- Accueil : Chatvardage en vedette, puis la grille des autres projets.
+- Une page par projet (`/projets/{slug}`), avec contexte, rôle, technos, défis et captures légendées. Le contenu est dans `config/projets.php`.
+- À propos (`/a-propos`) : présentation et liens.

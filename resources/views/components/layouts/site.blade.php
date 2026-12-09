@@ -1,6 +1,7 @@
 @props([
     'titre' => 'Ariane De Guise · adegiz',
     'description' => 'Développeuse polyvalente en route vers le DevOps. Chatvardage, infra, CI/CD et le reste du tiroir.',
+    'contact' => true,
 ])
 
 <!DOCTYPE html>
@@ -22,6 +23,10 @@
             <main>
                 {{ $slot }}
             </main>
+
+            @if ($contact)
+                <x-contact />
+            @endif
         </div>
     </body>
 </html>

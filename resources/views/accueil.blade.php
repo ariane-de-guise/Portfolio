@@ -9,7 +9,7 @@
         <h1
             class="max-w-[980px] font-titre text-[2.5rem] leading-[0.98] font-extrabold tracking-[-0.025em] sm:text-7xl lg:text-[84px]"
         >
-            Salut, moi c'est Ariane. Je m'auto-motive à tout automatiser.
+            De la PR à la prod, sans un clic.
         </h1>
 
         <div class="flex flex-wrap items-end gap-8">
@@ -33,7 +33,15 @@
             <article
                 class="flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-[20px] border-2 border-encre bg-white shadow-carte"
             >
-                <div class="flex flex-1 flex-col justify-center gap-5 border-b-2 border-encre bg-nuage p-5 sm:p-9">
+                <img
+                    src="{{ asset('images/projets/chatvardage.webp') }}"
+                    alt="Chatvardage sur ordinateur et sur Android : la même conversation privée, synchronisée en temps réel"
+                    width="1600"
+                    height="770"
+                    class="w-full border-b-2 border-encre bg-nuage"
+                >
+
+                <div class="flex flex-col gap-5 border-b-2 border-encre bg-nuage p-5 sm:p-8">
                     <p class="-rotate-2 font-main text-2xl text-lien">le trajet d'un commit</p>
                     <div class="grid grid-cols-2 gap-4 sm:flex sm:flex-col sm:gap-5">
                         @foreach ([
@@ -71,16 +79,23 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-3.5 p-7">
+                <div class="flex flex-1 flex-col gap-3.5 p-7">
                     <p class="text-[17px] leading-relaxed text-ardoise">
                         Une messagerie dans le style de Discord : texte, voix, vidéo et messages privés chiffrés de bout en
-                        bout, sur ordinateur, web et Android. Projet d'équipe de 5, où j'ai pris en charge le dépôt Infra.
+                        bout, sur ordinateur, web et Android. Projet d'équipe de 6, où j'ai porté une bonne partie de l'infra :
+                        les déploiements sur les serveurs et l'automatisation de la CI et du CD.
                     </p>
                     <ul aria-label="Technologies" class="flex flex-wrap gap-2">
                         @foreach (['Docker Compose', 'GitHub Actions', 'Trivy', 'Nginx', 'Cloudflare Tunnel', 'PostgreSQL', 'Redis', 'Sentry', 'LiveKit'] as $techno)
                             <li class="rounded-lg bg-ciel px-3 py-1.5 text-[13px] font-medium">{{ $techno }}</li>
                         @endforeach
                     </ul>
+                    <a
+                        href="{{ route('projets.show', 'chatvardage') }}"
+                        class="mt-auto self-start pt-2 font-semibold text-lien hover:underline"
+                    >
+                        Voir le projet en détail →
+                    </a>
                 </div>
             </article>
 
@@ -88,7 +103,7 @@
                 <h3 class="font-titre text-[22px] font-extrabold">Ce que j'ai monté</h3>
                 @foreach ([
                         ['Déploiement continu', 'Chaque PR fusionnée part en dev. La fusion vers main part en prod, avec une sauvegarde d\'abord.', 'bg-menthe'],
-                        ['Runners auto-hébergés', 'La CI de 11 dépôts roule sur notre VPS OVH plutôt que sur des minutes payantes.', 'bg-azur'],
+                        ['Runners auto-hébergés', 'La CI de 10 dépôts roule sur notre VPS OVH plutôt que sur des minutes payantes.', 'bg-azur'],
                         ['Sécurité', 'Images scannées par Trivy. En prod, 3 ports ouverts. En dev, aucun, grâce à un tunnel.', 'bg-lavande'],
                         ['8 services, 1 commande', 'PostgreSQL, Redis, 4 services, passerelle et tableau de bord, avec sauvegarde chaque nuit à 2 h.', 'bg-white'],
                     ]
@@ -99,6 +114,21 @@
                     </div>
                 @endforeach
             </div>
+        </div>
+    </section>
+
+    <section id="projets" aria-labelledby="titre-projets" class="flex scroll-mt-6 flex-col gap-7 pb-24">
+        <div class="flex flex-wrap items-baseline gap-4">
+            <h2 id="titre-projets" class="font-titre text-4xl font-extrabold sm:text-[44px]">Le reste du tiroir</h2>
+            <span class="font-main text-[26px] text-lien" aria-hidden="true">(polyvalente, je disais)</span>
+        </div>
+
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
+            @foreach (config('projets') as $projet)
+                @unless ($projet['vedette'] ?? false)
+                    <x-carte-projet :projet="$projet" />
+                @endunless
+            @endforeach
         </div>
     </section>
 </x-layouts.site>
