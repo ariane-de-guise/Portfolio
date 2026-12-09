@@ -206,10 +206,11 @@ return [
             'Session' => 'Automne 2026',
             'Équipe' => '6 personnes, avec un client',
             'Durée' => '7 semaines',
+            'Mon rôle' => 'PO',
         ],
         'description' => [
             "Sheet Happens remplace la fiche papier de Donjons et Dragons : un assistant guide la création du personnage, puis l'application calcule toutes les valeurs dérivées et suit le personnage jusqu'au niveau 5.",
-            "J'ai été la principale contributrice du dépôt : j'ai mis en place la revue automatique des PR dès la première semaine, intégré la connexion, la fiche de personnage, l'inventaire et le lancer de dés, puis fusionné la release 1.0.0 livrée au client.",
+            "J'étais PO de l'équipe, et aussi la principale contributrice du dépôt : j'ai mis en place la revue automatique des PR dès la première semaine, intégré la connexion, la fiche de personnage, l'inventaire et le lancer de dés, puis fusionné la release 1.0.0 livrée au client.",
         ],
         'fonctionnalites' => [
             'Assistant de création en 6 étapes : race, classe, méthode, caractéristiques, compétences, contexte.',
