@@ -69,6 +69,35 @@ class ProjetTest extends TestCase
         }
     }
 
+    public function test_les_sous_titres_de_la_video_suivent_la_langue_du_site(): void
+    {
+        foreach (['chatvardage', 'pokeledger'] as $slug) {
+            foreach (['mp4', 'webp', 'fr.vtt', 'en.vtt'] as $extension) {
+                $this->assertFileExists(public_path("videos/$slug.$extension"));
+            }
+
+            foreach (['fr', 'en'] as $langue) {
+                $reponse = $this->withUnencryptedCookie('langue', $langue)
+                    ->get(route('projets.show', $slug))
+                    ->assertOk()
+                    ->assertSee('<source src="'.asset("videos/$slug.mp4").'" type="video/mp4">', false)
+                    ->assertSee('poster="'.asset("videos/$slug.webp").'"', false);
+
+                preg_match_all('/<track[^>]*>/', (string) $reponse->getContent(), $pistes);
+                $this->assertCount(2, $pistes[0]);
+
+                foreach ($pistes[0] as $piste) {
+                    preg_match('/srclang="(\w+)"/', $piste, $trouve);
+                    $code = $trouve[1] ?? '';
+                    $this->assertStringContainsString('src="'.asset("videos/$slug.$code.vtt").'"', $piste);
+                    $this->assertSame($code === $langue, str_contains($piste, 'default'));
+                }
+            }
+        }
+
+        $this->get(route('projets.show', 'le-damier'))->assertDontSee('<video', false);
+    }
+
     public function test_les_slugs_sont_uniques(): void
     {
         $slugs = collect(config()->array('projets'))->pluck('slug');

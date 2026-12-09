@@ -24,6 +24,7 @@ return [
             'VPS OVH',
         ],
         'liens' => [['depots', 'https://github.com/Chatvardage']],
+        'video' => 'chatvardage',
         'captures' => [
             'chatvardage.webp',
             'chatvardage-installer.webp',
@@ -53,6 +54,7 @@ return [
             'Bitbucket Pipelines',
         ],
         'liens' => [['depots', 'https://github.com/Pokeledger']],
+        'video' => 'pokeledger',
         'captures' => [
             'pokeledger.webp',
             'pokeledger-1.webp',

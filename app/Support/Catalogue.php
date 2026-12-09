@@ -47,6 +47,7 @@ class Catalogue
             'slug' => $slug,
             'vedette' => Arr::boolean($projet, 'vedette', false),
             'couleur' => Arr::string($projet, 'couleur'),
+            'video' => is_string($projet['video'] ?? null) ? $projet['video'] : null,
             'technos' => Arr::array($projet, 'technos'),
             'liens' => array_map(
                 fn (mixed $lien): array => [
