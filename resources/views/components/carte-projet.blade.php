@@ -2,7 +2,7 @@
 
 <a
     href="{{ route('projets.show', $projet['slug']) }}"
-    class="group flex flex-col rounded-2xl border-2 border-encre bg-white text-encre no-underline shadow-petite transition hover:-translate-y-1 hover:shadow-carte focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
+    class="group flex flex-col rounded-2xl border-2 border-encre bg-surface text-encre no-underline shadow-petite transition hover:-translate-y-1 hover:shadow-carte focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
 >
     <div class="flex flex-1 flex-col gap-2 p-[22px]">
         <span class="{{ $projet['couleur'] }} self-start rounded-md px-2.5 py-0.5 text-xs font-semibold">

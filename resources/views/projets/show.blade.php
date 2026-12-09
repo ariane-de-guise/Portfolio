@@ -20,7 +20,7 @@
             @if (! empty($projet['contexte']))
                 <dl class="flex flex-wrap gap-3">
                     @foreach ($projet['contexte'] as $libelle => $valeur)
-                        <div class="rounded-xl border-2 border-encre bg-white px-4 py-2">
+                        <div class="rounded-xl border-2 border-encre bg-surface px-4 py-2">
                             <dt class="text-xs font-semibold tracking-wide text-brume uppercase">{{ $libelle }}</dt>
                             <dd class="text-sm font-semibold">{{ $valeur }}</dd>
                         </div>
@@ -73,7 +73,7 @@
                 <h2 id="titre-technos" class="font-titre text-[22px] font-extrabold">Sous le capot</h2>
                 <ul class="flex flex-wrap gap-2">
                     @foreach ($projet['technos'] as $techno)
-                        <li class="rounded-lg border-2 border-encre bg-white px-3 py-1.5 text-sm font-medium">{{ $techno }}</li>
+                        <li class="rounded-lg border-2 border-encre bg-surface px-3 py-1.5 text-sm font-medium">{{ $techno }}</li>
                     @endforeach
                 </ul>
             </aside>
@@ -90,7 +90,7 @@
                         <div
                             @class([
                                 'flex flex-col gap-2 rounded-2xl border-2 border-encre p-5',
-                                ['bg-menthe', 'bg-azur', 'bg-lavande', 'bg-white'][$loop->index % 4],
+                                ['bg-menthe', 'bg-azur', 'bg-lavande', 'bg-surface'][$loop->index % 4],
                             ])
                         >
                             <h3 class="text-base font-semibold">{{ $titre }}</h3>
@@ -116,7 +116,7 @@
     <dialog
         id="visionneuse"
         aria-label="Image agrandie"
-        class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-encre/85"
+        class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-[#0f2240]/85"
     >
         <figure class="flex flex-col items-center gap-3">
             <img data-visionneuse-image src="" alt="" class="max-h-[85vh] max-w-[95vw] rounded-2xl border-2 border-encre bg-nuage object-contain">
@@ -126,7 +126,7 @@
             type="button"
             data-visionneuse-fermer
             aria-label="Fermer"
-            class="absolute -top-4 -right-4 size-10 cursor-pointer rounded-full border-2 border-encre bg-white text-lg font-bold text-encre shadow-autocollant"
+            class="absolute -top-4 -right-4 size-10 cursor-pointer rounded-full border-2 border-encre bg-surface text-lg font-bold text-encre shadow-autocollant"
         >
             ✕
         </button>
