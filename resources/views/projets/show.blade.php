@@ -45,6 +45,10 @@
             @endif
         </header>
 
+        @if ($projet['video'])
+            <x-video :video="$projet['video']" :nom="$projet['nom']" />
+        @endif
+
         @isset($projet['captures'][0])
             <x-capture :capture="$projet['captures'][0]" :grande="true" />
         @endisset
