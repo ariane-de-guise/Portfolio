@@ -15,7 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
-        $middleware->web(append: [ChoisirLangue::class, EnTetesDeSecurite::class]);
+        $middleware->append(EnTetesDeSecurite::class);
+        $middleware->web(append: [ChoisirLangue::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

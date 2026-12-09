@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class SecuriteTest extends TestCase
@@ -19,6 +20,29 @@ class SecuriteTest extends TestCase
                 ->assertHeader('Permissions-Policy')
                 ->assertHeaderMissing('Strict-Transport-Security');
         }
+    }
+
+    public function test_une_adresse_inconnue_porte_aussi_les_en_tetes(): void
+    {
+        $this->get('/nulle-part')
+            ->assertNotFound()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('Content-Security-Policy')
+            ->assertSee('Page introuvable')
+            ->assertSee('<html lang="fr-CA">', false);
+    }
+
+    public function test_les_autres_erreurs_ont_une_page_compatible_avec_la_csp(): void
+    {
+        config(['app.debug' => false]);
+        Route::get('/_erreur', fn () => abort(500));
+
+        $this->get('/_erreur')
+            ->assertStatus(500)
+            ->assertHeader('Content-Security-Policy')
+            ->assertSee('<style nonce=', false)
+            ->assertSee('· adegiz</title>', false);
     }
 
     public function test_la_csp_autorise_seulement_le_script_et_le_style_de_la_page(): void

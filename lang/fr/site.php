@@ -69,6 +69,12 @@ return [
         'version_equipe' => "Version d'équipe",
     ],
 
+    'erreur' => [
+        'titre' => 'Page introuvable',
+        'texte' => "Cette page s'est perdue au fond du tiroir. Elle a peut-être changé d'adresse, ou n'a jamais existé.",
+        'retour' => "← Retour à l'accueil",
+    ],
+
     'a_propos' => [
         'titre' => 'À propos',
         'description' => 'Ariane De Guise, étudiante en informatique au Cégep Saint-Jean-sur-Richelieu, polyvalente et en route vers le DevOps.',

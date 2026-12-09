@@ -69,6 +69,12 @@ return [
         'version_equipe' => 'Team version',
     ],
 
+    'erreur' => [
+        'titre' => 'Page not found',
+        'texte' => 'This page got lost at the back of the drawer. It may have moved, or it never existed.',
+        'retour' => '← Back to home',
+    ],
+
     'a_propos' => [
         'titre' => 'About',
         'description' => 'Ariane De Guise, computer science student at Cégep Saint-Jean-sur-Richelieu, versatile and on the road to DevOps.',
