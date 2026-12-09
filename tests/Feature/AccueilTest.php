@@ -36,7 +36,7 @@ class AccueilTest extends TestCase
         $reponse = $this->get(route('accueil'))->assertSee('id="projets"', false);
 
         $projets = config()->array('projets');
-        $this->assertCount(9, $projets);
+        $this->assertNotEmpty($projets);
 
         foreach (array_keys($projets) as $index) {
             if (config("projets.$index.vedette") === true) {

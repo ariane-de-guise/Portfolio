@@ -1,5 +1,6 @@
 @props(['capture', 'grande' => false])
 
+@php([$largeur, $hauteur] = getimagesize(public_path('images/projets/' . $capture['image'])) ?: [null, null])
 @php($source = asset('images/projets/' . $capture['image']))
 
 <figure class="flex flex-col gap-3">
@@ -7,15 +8,18 @@
         href="{{ $source }}"
         data-agrandir
         data-legende="{{ $capture['legende'] }}"
-        aria-label="Agrandir : {{ $capture['legende'] }}"
+        aria-label="Agrandir l'image"
         class="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
     >
         <img
             src="{{ $source }}"
-            alt="{{ $capture['legende'] }}"
+            alt=""
+            width="{{ $largeur }}"
+            height="{{ $hauteur }}"
+            @unless ($grande) loading="lazy" @endunless
             decoding="async"
             @class([
-                'w-full border-2 border-encre bg-nuage transition group-hover:-translate-y-1',
+                'h-auto w-full border-2 border-encre bg-nuage transition group-hover:-translate-y-1',
                 'rounded-[20px] shadow-carte' => $grande,
                 'max-h-[480px] rounded-2xl object-contain shadow-petite group-hover:shadow-carte' => ! $grande,
             ])

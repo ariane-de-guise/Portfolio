@@ -6,9 +6,18 @@ if (visionneuse instanceof HTMLDialogElement) {
 
     document.querySelectorAll('a[data-agrandir]').forEach((lien) => {
         lien.addEventListener('click', (evenement) => {
+            if (
+                evenement.button !== 0 ||
+                evenement.metaKey ||
+                evenement.ctrlKey ||
+                evenement.shiftKey ||
+                evenement.altKey
+            ) {
+                return;
+            }
+
             evenement.preventDefault();
             image.src = lien.href;
-            image.alt = lien.dataset.legende ?? '';
             legende.textContent = lien.dataset.legende ?? '';
             visionneuse.showModal();
         });
