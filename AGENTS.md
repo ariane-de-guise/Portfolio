@@ -55,7 +55,7 @@ npm run build
 php artisan test --coverage --min=100
 ```
 
-Le CI (`.github/workflows/ci.yml`) exécute les mêmes étapes. La couverture demande l'extension PHP `pcov` ou `xdebug` ; sans elle, lancer `php artisan test` en local et laisser la CI mesurer la couverture. Correctifs automatiques : `vendor/bin/pint` et `npm run format`.
+Le CI (`.github/workflows/ci.yml`) exécute les mêmes étapes. La couverture demande l'extension PHP `pcov` ou `xdebug` ; sans elle, lancer `php artisan test` en local et laisser la CI mesurer la couverture. Correctifs automatiques : `vendor/bin/pint` et `npm run format`. Les pages chargent leurs assets avec `@vite` : lancer `npm run build` (ou `npm run dev`) avant `php artisan test`, sinon les tests de pages échouent faute de manifeste.
 
 Ne jamais déclarer la PR prête si une commande requise échoue.
 
@@ -67,7 +67,7 @@ Ne jamais déclarer la PR prête si une commande requise échoue.
 ## Choix délibérés (ne pas « corriger »)
 
 - **Pas d'environnement de dev hébergé** : `develop` est validé par la CI seulement ; seule la production tourne sur le VPS. Le contenu d'un portfolio ne justifie pas une deuxième pile.
-- **Polices téléchargées au build, servies par le site** : Inter, Bricolage Grotesque et Caveat sont déclarées dans ( du plugin Laravel) ; le build les copie dans . Aucune requête vers un service de polices au chargement de la page. génère des polices de repli calibrées pour éviter que le texte saute.
+- **Polices téléchargées au build, servies par le site** : Inter, Bricolage Grotesque et Caveat sont déclarées dans `vite.config.js` (`bunny()` du plugin Laravel) ; le build les copie dans `public/build`. Aucune requête vers un service de polices au chargement de la page. `fontaine`, que le plugin Laravel utilise de lui-même, génère des polices de repli calibrées pour éviter que le texte saute.
 - **Le trajet d'un commit remplace la capture de Chatvardage** prévue dans la maquette, en attendant une vraie capture.
 - **Runners GitHub seulement** : aucun runner auto-hébergé. Le dépôt est public, et un runner persistant exécuterait le code de PR non fiables sur la machine qui reçoit ensuite les secrets de déploiement.
 - **Revue automatique par Claude seulement** : pas de relais Copilot ni Codex dans ce dépôt.
