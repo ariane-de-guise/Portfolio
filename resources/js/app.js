@@ -12,7 +12,11 @@ const lireChoix = () => {
 
 const appliquerTheme = (sombre) => {
     racine.classList.toggle('dark', sombre);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((balise) => {
+        balise.content = sombre ? '#0b1322' : '#e9f2ff';
+    });
     if (bascule) {
+        bascule.hidden = false;
         bascule.setAttribute(
             'aria-label',
             sombre

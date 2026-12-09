@@ -21,6 +21,9 @@
                 } catch {}
                 const sombre = choix ? choix === 'sombre' : matchMedia('(prefers-color-scheme: dark)').matches;
                 document.documentElement.classList.toggle('dark', sombre);
+                document.querySelectorAll('meta[name="theme-color"]').forEach((balise) => {
+                    balise.content = sombre ? '#0b1322' : '#e9f2ff';
+                });
             })();
         </script>
 

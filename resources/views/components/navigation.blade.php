@@ -6,6 +6,7 @@
         <a href="{{ route('accueil') }}#projets" class="text-encre no-underline hover:text-lien">Projets</a>
         <button
             type="button"
+            hidden
             data-theme-bascule
             aria-label="Passer au thème sombre"
             data-libelle-clair="Passer au thème clair"
