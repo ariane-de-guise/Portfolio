@@ -10,6 +10,6 @@
         </span>
         <h3 class="font-titre text-[22px] font-extrabold">{{ $projet['nom'] }}</h3>
         <p class="text-sm leading-normal text-ardoise">{{ $projet['accroche'] }}</p>
-        <span class="mt-auto pt-2 text-sm font-semibold text-lien group-hover:underline">Voir le projet →</span>
+        <span class="mt-auto pt-2 text-sm font-semibold text-lien group-hover:underline">{{ __('site.projet.voir') }}</span>
     </div>
 </a>

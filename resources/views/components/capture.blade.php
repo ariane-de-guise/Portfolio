@@ -9,7 +9,7 @@
         href="{{ $source }}"
         data-agrandir
         data-legende="{{ $capture['legende'] }}"
-        aria-label="Agrandir l'image"
+        aria-label="{{ __('site.projet.agrandir') }}"
         aria-describedby="{{ $identifiant }}"
         class="group block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre"
     >

@@ -1,16 +1,16 @@
 @props([
-    'titre' => 'Ariane De Guise · adegiz',
-    'description' => 'Développeuse polyvalente en route vers le DevOps. Chatvardage, infra, CI/CD et le reste du tiroir.',
+    'titre' => null,
+    'description' => null,
     'contact' => true,
 ])
 
 <!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="{{ __('site.html_lang') }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ $titre }}</title>
-        <meta name="description" content="{{ $description }}">
+        <title>{{ $titre ?? __('site.titre') }}</title>
+        <meta name="description" content="{{ $description ?? __('site.description') }}">
         <meta name="theme-color" content="#e9f2ff" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
         <script>
