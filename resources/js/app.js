@@ -4,7 +4,8 @@ const bascule = document.querySelector('[data-theme-bascule]');
 
 const lireChoix = () => {
     try {
-        return localStorage.getItem('theme');
+        const choix = localStorage.getItem('theme');
+        return choix === 'sombre' || choix === 'clair' ? choix : null;
     } catch {
         return null;
     }
