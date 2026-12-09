@@ -57,7 +57,7 @@
                     @endforeach
                 </ul>
                 <a
-                    href="https://github.com/ariane-de-guise/portfolio"
+                    href="https://github.com/ariane-de-guise/Portfolio"
                     rel="noopener"
                     class="self-start text-sm font-semibold text-lien hover:underline"
                 >

@@ -84,7 +84,7 @@ Les deux doivent répondre `<IP>` avant la section 4. Le nuage orange s'active �
 Télécharger le script, le lire, puis le lancer :
 
 ```bash
-vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/preparer-vps.sh
+vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/Portfolio/$REF/deploy/preparer-vps.sh
 vps$ less preparer-vps.sh
 vps$ sudo bash preparer-vps.sh
 ```
@@ -116,7 +116,7 @@ vps$ sudo ufw status
 Installer le site Nginx et retirer celui par défaut :
 
 ```bash
-vps$ sudo curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/nginx/adegiz.conf -o /etc/nginx/sites-available/adegiz.conf
+vps$ sudo curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/Portfolio/$REF/deploy/nginx/adegiz.conf -o /etc/nginx/sites-available/adegiz.conf
 vps$ sudo ln -s /etc/nginx/sites-available/adegiz.conf /etc/nginx/sites-enabled/adegiz.conf
 vps$ sudo rm /etc/nginx/sites-enabled/default
 vps$ sudo nginx -t && sudo systemctl reload nginx
@@ -135,8 +135,8 @@ Tant que l'application n'est pas déployée, `https://adegiz.com` répond `502 B
 
 ```bash
 vps$ cd /srv/adegiz
-vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/docker-compose.yml
-vps$ curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/env.production.example -o .env
+vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/Portfolio/$REF/deploy/docker-compose.yml
+vps$ curl -fsSL https://raw.githubusercontent.com/ariane-de-guise/Portfolio/$REF/deploy/env.production.example -o .env
 vps$ chmod 600 .env
 vps$ sed -i "s#^APP_KEY=.*#APP_KEY=base64:$(openssl rand -base64 32)#" .env
 ```
@@ -153,7 +153,7 @@ Une fois `https://adegiz.com` servi avec le certificat de Certbot :
 
     ```bash
     vps$ curl -sI https://adegiz.com | grep -i '^server'
-    vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/portfolio/$REF/deploy/cloudflare.sh
+    vps$ curl -fsSLO https://raw.githubusercontent.com/ariane-de-guise/Portfolio/$REF/deploy/cloudflare.sh
     vps$ less cloudflare.sh
     vps$ sudo bash cloudflare.sh
     ```
@@ -210,8 +210,8 @@ Créer et installer la clé (une seule fois) :
 ```bash
 poste$ ssh-keygen -t ed25519 -N '' -C github-actions-cd-adegiz -f /tmp/cd-adegiz
 poste$ printf 'restrict,command="/usr/local/bin/adegiz-cd" %s\n' "$(cat /tmp/cd-adegiz.pub)" | ssh ubuntu@<IP> 'cat >> ~/.ssh/authorized_keys'
-poste$ gh secret set CD_SSH_KEY --repo ariane-de-guise/portfolio --env production < /tmp/cd-adegiz
-poste$ ssh-keyscan -t ed25519 <IP> | gh secret set CD_SSH_KNOWN_HOSTS --repo ariane-de-guise/portfolio --env production
+poste$ gh secret set CD_SSH_KEY --repo ariane-de-guise/Portfolio --env production < /tmp/cd-adegiz
+poste$ ssh-keyscan -t ed25519 <IP> | gh secret set CD_SSH_KNOWN_HOSTS --repo ariane-de-guise/Portfolio --env production
 poste$ shred -u /tmp/cd-adegiz /tmp/cd-adegiz.pub
 ```
 
@@ -234,8 +234,8 @@ Le paquet `ghcr.io/ariane-de-guise/portfolio` est public, comme le dépôt : le 
 - Redéployer la tête de `main`, ou revenir volontairement à un commit plus ancien de `main` déjà publié :
 
     ```bash
-    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main
-    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/portfolio --ref main -f commit=<sha> -f ancien=true
+    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/Portfolio --ref main
+    poste$ gh workflow run deploiement.yml --repo ariane-de-guise/Portfolio --ref main -f commit=<sha> -f ancien=true
     ```
 
 - État et retour arrière depuis le VPS :
