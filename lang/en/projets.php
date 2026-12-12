@@ -96,6 +96,50 @@ return [
             'pokeledger-4.webp' => 'Stats: copies, unique cards, duplicates, rarity breakdown and completion by set.',
         ],
     ],
+    'gamejam' => [
+        'nom' => 'GameJam',
+        'etiquette' => 'Real time · CI/CD',
+        'accroche' => 'A private board game platform: the TV shows the board, and every phone is a controller.',
+        'contexte' => [
+            'Setting' => 'Personal project',
+            'Period' => 'December 2026',
+            'Team' => 'Solo, with Claude Code as a development assistant',
+            'My role' => 'Design, product direction, testing and release',
+        ],
+        'description' => [
+            'GameJam brings together 21 board games for the living room: the TV shows the shared screen, and each player keeps their hand, their choices and anything secret on their phone. Access is by invitation, with an account.',
+            'A Fastify server is the authority on the state of every game and pushes each screen its own view over WebSocket. The client is a single Preact app, with one screen for the TV and one for the phone. It ships to production through the same pipeline as this site: a scanned Docker image, published to GHCR and deployed by digest to the VPS.',
+        ],
+        'fonctionnalites' => [
+            '21 games in four families: party, word, card and board games.',
+            'The game is picked on the TV, with the remote: catalogue, game page, settings, written rules and a rules video.',
+            'One controller per game, designed to fit a phone screen without scrolling.',
+            'TV pairing by QR code, rooms with a four-letter code, a nickname of your choice for each game.',
+            'An AI referee judges answers in the word games, falling back on a player vote.',
+            'Android apps for the phone and the Fire TV, built and signed by the CI.',
+        ],
+        'defis' => [
+            [
+                'Rules tested at 100%',
+                'The rules of every game are pure functions on the server, with randomness injected. The CI requires 100% coverage of that code: 669 tests as of version 1.0.0.',
+            ],
+            [
+                'A screen for everyone',
+                "The server computes a public view and a private view for each participant. The TV never receives a player's hand, and the client holds no rules: it renders views and sends moves.",
+            ],
+            [
+                'Games played end to end',
+                'A Playwright test bench has simulated players play every game through to the ranking, on several screen sizes, and measures controller overflow at each phase.',
+            ],
+        ],
+        'legendes' => [
+            'gamejam.webp' => "A game of Havre: the island map on the TV, and each player's controller on their phone. Fictional data, running locally.",
+            'gamejam-1.webp' => 'The catalogue on the TV, browsed with the remote, with the room code and its QR code.',
+            'gamejam-2.webp' => 'A game page: animated preview, game settings, written rules and the rules video.',
+            'gamejam-3.webp' => 'Two controllers during a card game: on the left, the player waits; on the right, it is their turn and the playable cards stand out.',
+            'gamejam-4.webp' => 'The ranking at the end of the game, before going back to the lobby.',
+        ],
+    ],
     'apex' => [
         'nom' => 'Apex',
         'etiquette' => 'Android · Kotlin',

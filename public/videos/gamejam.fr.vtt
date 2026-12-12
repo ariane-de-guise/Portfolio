@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.200
+GameJam : le téléviseur sert de plateau,
+les cellulaires servent de manettes.
+
+00:00:04.500 --> 00:00:06.400
+Le téléviseur jumelé ouvre une salle
+et affiche son code.
+
+00:00:06.700 --> 00:00:14.000
+Chaque joueur rejoint la salle
+depuis son cellulaire, avec ce code.
+
+00:00:14.500 --> 00:00:17.800
+Le jeu se choisit au téléviseur,
+à la télécommande : 21 jeux.
+
+00:00:18.100 --> 00:00:21.300
+Chaque jeu a sa fiche :
+aperçu, réglages et règles.
+
+00:00:21.800 --> 00:00:29.000
+Nuancier : le téléviseur montre le tableau
+de couleurs à tout le monde…
+
+00:00:29.300 --> 00:00:36.800
+…et chaque cellulaire affiche
+son propre écran, privé.
+
+00:00:41.300 --> 00:00:50.000
+Havre : la carte est partagée,
+les ressources restent secrètes.
+
+00:00:50.300 --> 00:01:00.400
+Le serveur fait autorité : chaque coup passe
+par WebSocket et tous les écrans suivent.
+
+00:01:04.800 --> 00:01:18.600
+Sans Pitié : sa main de cartes
+dans la paume, la pile au téléviseur.
+
+00:01:23.300 --> 00:01:38.200
+Magnats du Quartier : achats, enchères
+et échanges depuis le cellulaire.
+
+00:01:42.700 --> 00:01:58.000
+Une partie de Serpents et Échelles,
+jouée jusqu'au bout…
+
+00:02:14.400 --> 00:02:19.000
+…puis le classement, et retour au salon
+pour choisir le jeu suivant.
