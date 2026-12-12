@@ -71,7 +71,7 @@ class ProjetTest extends TestCase
 
     public function test_les_sous_titres_de_la_video_suivent_la_langue_du_site(): void
     {
-        foreach (['chatvardage', 'pokeledger'] as $slug) {
+        foreach (['chatvardage', 'pokeledger', 'gamejam'] as $slug) {
             foreach (['mp4', 'webp', 'fr.vtt', 'en.vtt'] as $extension) {
                 $this->assertFileExists(public_path("videos/$slug.$extension"));
             }
