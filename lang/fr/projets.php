@@ -96,6 +96,50 @@ return [
             'pokeledger-4.webp' => 'Les statistiques : exemplaires, cartes différentes, doubles, répartition par rareté et complétion par extension.',
         ],
     ],
+    'gamejam' => [
+        'nom' => 'GameJam',
+        'etiquette' => 'Temps réel · CI/CD',
+        'accroche' => 'Une plateforme de jeux de société privée : le téléviseur affiche le plateau, chaque cellulaire sert de manette.',
+        'contexte' => [
+            'Cadre' => 'Projet personnel',
+            'Période' => 'Décembre 2026',
+            'Équipe' => 'Solo, avec Claude Code comme assistant de développement',
+            'Mon rôle' => 'Conception, direction du produit, essais et mise en production',
+        ],
+        'description' => [
+            "GameJam réunit 21 jeux de société à jouer au salon : le téléviseur montre l'écran partagé, et chaque joueur garde sur son cellulaire sa main, ses choix et tout ce qui doit rester secret. L'accès se fait sur invitation, avec un compte.",
+            "Un serveur Fastify fait autorité sur l'état de chaque partie et pousse à chaque écran sa propre vue par WebSocket. Le client est une seule application Preact, avec un écran pour le téléviseur et un pour le cellulaire. Le tout est livré en production par la même chaîne que ce site : image Docker analysée, publiée sur GHCR et déployée par digest sur le VPS.",
+        ],
+        'fonctionnalites' => [
+            '21 jeux en quatre familles : ambiance, mots, cartes et plateaux.',
+            'Le jeu se choisit au téléviseur, à la télécommande : catalogue, fiche, réglages, règles écrites et vidéo des règles.',
+            'Une manette par jeu, pensée pour tenir sur un écran de cellulaire sans défilement.',
+            'Jumelage du téléviseur par code QR, salles à code de quatre lettres, pseudo au choix pour chaque partie.',
+            'Un arbitre IA juge les réponses des jeux de mots, avec repli sur le vote des joueurs.',
+            'Applications Android pour le cellulaire et le Fire TV, construites et signées par la CI.',
+        ],
+        'defis' => [
+            [
+                'Des règles testées à 100 %',
+                'Les règles de chaque jeu sont des fonctions pures côté serveur, où le hasard est injecté. La CI exige une couverture de 100 % sur ce code : 669 tests au moment de la version 1.0.0.',
+            ],
+            [
+                'Chacun son écran',
+                "Le serveur calcule pour chaque participant une vue publique et une vue privée. Le téléviseur ne reçoit jamais la main d'un joueur, et le client ne contient aucune règle : il affiche des vues et envoie des coups.",
+            ],
+            [
+                'Des parties jouées de bout en bout',
+                "Un banc d'essai Playwright fait jouer chaque jeu jusqu'au classement par des joueurs simulés, sur plusieurs tailles d'écran, et mesure le débordement de la manette à chaque phase.",
+            ],
+        ],
+        'legendes' => [
+            'gamejam.webp' => "Une partie de Havre : la carte de l'île au téléviseur, et sur chaque cellulaire la manette du joueur. Données fictives, en local.",
+            'gamejam-1.webp' => 'Le catalogue au téléviseur, parcouru à la télécommande, avec le code de la salle et son code QR.',
+            'gamejam-2.webp' => "La fiche d'un jeu : aperçu animé, réglages de la partie, règles écrites et vidéo des règles.",
+            'gamejam-3.webp' => "Deux manettes pendant une partie de cartes : à gauche, le joueur attend ; à droite, c'est son tour et les cartes jouables ressortent.",
+            'gamejam-4.webp' => 'Le classement à la fin de la partie, avant le retour au salon.',
+        ],
+    ],
     'apex' => [
         'nom' => 'Apex',
         'etiquette' => 'Android · Kotlin',
