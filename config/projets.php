@@ -87,7 +87,7 @@ return [
         ],
         'liens' => [['code', 'https://github.com/ariane-de-guise/GameJam']],
         'video' => 'gamejam',
-        'captures' => ['gamejam.webp', 'gamejam-1.webp', 'gamejam-2.webp', 'gamejam-3.webp', 'gamejam-4.webp'],
+        'captures' => ['gamejam.webp', 'gamejam-1.webp', 'gamejam-2.webp', 'gamejam-3.webp', 'gamejam-4.webp', 'gamejam-5.webp'],
     ],
     [
         'slug' => 'apex',
