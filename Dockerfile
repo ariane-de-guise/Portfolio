@@ -7,7 +7,7 @@ COPY resources ./resources
 COPY config/projets.php ./config/projets.php
 RUN npm run build
 
-FROM composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS composer
+FROM composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer
 
 FROM dunglas/frankenphp:1.14.1-php8.3-alpine@sha256:f1983d35c85df99dd00a784479c6290322290af6c255e7e2b6ec722b0243147a AS base
 RUN install-php-extensions opcache \
