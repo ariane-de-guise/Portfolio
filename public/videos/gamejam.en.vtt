@@ -1,53 +1,71 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:04.200
-GameJam: the TV is the board,
-the phones are the controllers.
+00:00:10.800 --> 00:00:14.900
+The TV shows a pairing code
+and its QR code.
 
-00:00:04.500 --> 00:00:06.400
-Once paired, the TV opens a room
-and shows its code.
+00:00:15.300 --> 00:00:18.800
+Once paired, it opens a room
+with a four-letter code.
 
-00:00:06.700 --> 00:00:14.000
-Each player joins the room
-from a phone, with that code.
+00:00:19.200 --> 00:00:25.600
+Each player joins from their phone,
+with the nickname they choose.
 
-00:00:14.500 --> 00:00:17.800
-The game is picked on the TV,
-with the remote: 21 games.
+00:00:29.700 --> 00:00:34.100
+The game is picked on the TV, with the remote:
+21 games in four families.
 
-00:00:18.100 --> 00:00:21.300
-Each game has its page:
-preview, settings and rules.
+00:00:34.500 --> 00:00:38.400
+Every game has its page: animated preview,
+written rules and a rules video.
 
-00:00:21.800 --> 00:00:29.000
-Nuancier: the TV shows the colour board
-to everyone…
+00:00:38.800 --> 00:00:45.600
+Ready-made presets and settings:
+in Nuit au Village, you pick the roles.
 
-00:00:29.300 --> 00:00:36.800
-…while each phone shows
-its own private screen.
+00:00:49.670 --> 00:00:54.770
+Havre: the island is on the TV,
+for everyone to see.
 
-00:00:41.300 --> 00:00:50.000
-Havre: the map is shared,
-resources stay secret.
+00:00:55.170 --> 00:01:01.170
+Each player’s resources
+stay on their own phone.
 
-00:00:50.300 --> 00:01:00.400
+00:01:01.570 --> 00:01:08.370
 The server is the authority: every move goes
-through WebSocket and all screens follow.
+through a WebSocket and all screens follow.
 
-00:01:04.800 --> 00:01:18.600
-Sans Pitié: your hand of cards
-in your palm, the pile on the TV.
+00:01:12.470 --> 00:01:18.770
+Sans Pitié: the pile is on the TV,
+your hand of cards is on your phone.
 
-00:01:23.300 --> 00:01:38.200
-Magnats du Quartier: purchases, auctions
-and trades from the phone.
+00:01:19.170 --> 00:01:26.370
+The controller says “Your turn!”
+and highlights the cards you can play.
 
-00:01:42.700 --> 00:01:58.000
-A game of Serpents et Échelles,
-played to the end…
+00:01:30.470 --> 00:01:35.770
+Nuancier: describe a colour without naming it.
 
-00:02:14.400 --> 00:02:19.000
-…then the ranking, and back to the lobby
-to pick the next game.
+00:01:36.170 --> 00:01:41.770
+The others place their pawn on the board,
+from their phone.
+
+00:01:42.470 --> 00:01:49.170
+Géo-Flair: a photo on the TV,
+a pin to drop on the map.
+
+00:01:49.570 --> 00:01:56.570
+The closer the pin is to the place,
+the more points it scores.
+
+00:02:00.770 --> 00:02:09.870
+Snakes and Ladders, played to the end…
+
+00:02:10.670 --> 00:02:13.670
+…then the podium and the ranking,
+on the TV and on the phones.
+
+00:02:13.970 --> 00:02:16.770
+Play again with the same settings,
+or pick another game.

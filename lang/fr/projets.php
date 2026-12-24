@@ -112,8 +112,10 @@ return [
         ],
         'fonctionnalites' => [
             '21 jeux en quatre familles : ambiance, mots, cartes et plateaux.',
-            'Le jeu se choisit au téléviseur, à la télécommande : catalogue, fiche, réglages, règles écrites et vidéo des règles.',
-            'Une manette par jeu, pensée pour tenir sur un écran de cellulaire sans défilement.',
+            'Le jeu se choisit au téléviseur, à la télécommande : catalogue, fiche, règles écrites et vidéo des règles.',
+            'Des formules toutes faites et des réglages par jeu : nombre de manches, durée, rôles de Nuit au Village.',
+            'Une manette par jeu, pensée pour tenir sur un écran de cellulaire sans défilement ; elle annonce « À toi ! » et vibre quand vient ton tour.',
+            'Chaque partie finit par un pointage : podium, classement et bouton pour rejouer avec les mêmes réglages.',
             'Jumelage du téléviseur par code QR, salles à code de quatre lettres, pseudo au choix pour chaque partie.',
             'Un arbitre IA juge les réponses des jeux de mots, avec repli sur le vote des joueurs.',
             'Applications Android pour le cellulaire et le Fire TV, construites et signées par la CI.',
@@ -121,7 +123,7 @@ return [
         'defis' => [
             [
                 'Des règles testées à 100 %',
-                'Les règles de chaque jeu sont des fonctions pures côté serveur, où le hasard est injecté. La CI exige une couverture de 100 % sur ce code : 669 tests au moment de la version 1.0.0.',
+                'Les règles de chaque jeu sont des fonctions pures côté serveur, où le hasard est injecté. La CI exige une couverture de 100 % sur ce code : 826 tests au moment de la version 1.3.5.',
             ],
             [
                 'Chacun son écran',
@@ -135,9 +137,10 @@ return [
         'legendes' => [
             'gamejam.webp' => "Une partie de Havre : la carte de l'île au téléviseur, et sur chaque cellulaire la manette du joueur. Données fictives, en local.",
             'gamejam-1.webp' => 'Le catalogue au téléviseur, parcouru à la télécommande, avec le code de la salle et son code QR.',
-            'gamejam-2.webp' => "La fiche d'un jeu : aperçu animé, réglages de la partie, règles écrites et vidéo des règles.",
+            'gamejam-2.webp' => "La fiche d'un jeu : aperçu animé, formules, réglages de la partie, règles écrites et vidéo des règles.",
             'gamejam-3.webp' => "Deux manettes pendant une partie de cartes : à gauche, le joueur attend ; à droite, c'est son tour et les cartes jouables ressortent.",
-            'gamejam-4.webp' => 'Le classement à la fin de la partie, avant le retour au salon.',
+            'gamejam-4.webp' => 'Le podium à la fin de la partie, avec le bouton pour rejouer avec les mêmes réglages.',
+            'gamejam-5.webp' => 'Les réglages de Nuit au Village : les rôles de la partie se choisissent au téléviseur.',
         ],
     ],
     'apex' => [
