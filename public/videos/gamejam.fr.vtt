@@ -1,53 +1,71 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:04.200
-GameJam : le téléviseur sert de plateau,
-les cellulaires servent de manettes.
+00:00:10.800 --> 00:00:14.900
+Le téléviseur affiche un code de jumelage
+et son code QR.
 
-00:00:04.500 --> 00:00:06.400
-Le téléviseur jumelé ouvre une salle
-et affiche son code.
+00:00:15.300 --> 00:00:18.800
+Une fois jumelé, il ouvre une salle
+à code de quatre lettres.
 
-00:00:06.700 --> 00:00:14.000
-Chaque joueur rejoint la salle
-depuis son cellulaire, avec ce code.
+00:00:19.200 --> 00:00:25.600
+Chaque joueur la rejoint depuis son cellulaire,
+avec le pseudo de son choix.
 
-00:00:14.500 --> 00:00:17.800
-Le jeu se choisit au téléviseur,
-à la télécommande : 21 jeux.
+00:00:29.700 --> 00:00:34.100
+Le jeu se choisit au téléviseur, à la télécommande :
+21 jeux en quatre familles.
 
-00:00:18.100 --> 00:00:21.300
-Chaque jeu a sa fiche :
-aperçu, réglages et règles.
+00:00:34.500 --> 00:00:38.400
+Chaque jeu a sa fiche : aperçu animé,
+règles écrites et vidéo des règles.
 
-00:00:21.800 --> 00:00:29.000
-Nuancier : le téléviseur montre le tableau
-de couleurs à tout le monde…
+00:00:38.800 --> 00:00:45.600
+Des formules toutes faites et des réglages :
+dans Nuit au Village, on choisit les rôles.
 
-00:00:29.300 --> 00:00:36.800
-…et chaque cellulaire affiche
-son propre écran, privé.
+00:00:49.670 --> 00:00:54.770
+Havre : l’île est au téléviseur,
+visible de tout le monde.
 
-00:00:41.300 --> 00:00:50.000
-Havre : la carte est partagée,
-les ressources restent secrètes.
+00:00:55.170 --> 00:01:01.170
+Les ressources de chaque joueur
+restent sur son cellulaire.
 
-00:00:50.300 --> 00:01:00.400
+00:01:01.570 --> 00:01:08.370
 Le serveur fait autorité : chaque coup passe
 par WebSocket et tous les écrans suivent.
 
-00:01:04.800 --> 00:01:18.600
-Sans Pitié : sa main de cartes
-dans la paume, la pile au téléviseur.
+00:01:12.470 --> 00:01:18.770
+Sans Pitié : la pile est au téléviseur,
+la main de cartes sur le cellulaire.
 
-00:01:23.300 --> 00:01:38.200
-Magnats du Quartier : achats, enchères
-et échanges depuis le cellulaire.
+00:01:19.170 --> 00:01:26.370
+La manette annonce « À toi ! »
+et fait ressortir les cartes jouables.
 
-00:01:42.700 --> 00:01:58.000
-Une partie de Serpents et Échelles,
-jouée jusqu'au bout…
+00:01:30.470 --> 00:01:35.770
+Nuancier : décrire une couleur sans la nommer.
 
-00:02:14.400 --> 00:02:19.000
-…puis le classement, et retour au salon
-pour choisir le jeu suivant.
+00:01:36.170 --> 00:01:41.770
+Les autres posent leur pion sur le tableau,
+depuis leur cellulaire.
+
+00:01:42.470 --> 00:01:49.170
+Géo-Flair : une photo au téléviseur,
+une épingle à poser sur la carte.
+
+00:01:49.570 --> 00:01:56.570
+Plus l’épingle est près du lieu,
+plus elle rapporte de points.
+
+00:02:00.770 --> 00:02:09.870
+Serpents et Échelles, joué jusqu’au bout…
+
+00:02:10.670 --> 00:02:13.670
+…puis le podium et le classement,
+au téléviseur comme sur les cellulaires.
+
+00:02:13.970 --> 00:02:16.770
+Rejouer avec les mêmes réglages,
+ou choisir un autre jeu.
