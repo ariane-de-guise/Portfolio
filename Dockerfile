@@ -1,4 +1,4 @@
-FROM node:22.23.5-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS assets
+FROM node:22.24.0-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -7,7 +7,7 @@ COPY resources ./resources
 COPY config/projets.php ./config/projets.php
 RUN npm run build
 
-FROM composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS composer
+FROM composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer
 
 FROM dunglas/frankenphp:1.14.1-php8.3-alpine@sha256:f1983d35c85df99dd00a784479c6290322290af6c255e7e2b6ec722b0243147a AS base
 RUN install-php-extensions opcache \
