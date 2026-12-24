@@ -112,8 +112,10 @@ return [
         ],
         'fonctionnalites' => [
             '21 games in four families: party, word, card and board games.',
-            'The game is picked on the TV, with the remote: catalogue, game page, settings, written rules and a rules video.',
-            'One controller per game, designed to fit a phone screen without scrolling.',
+            'The game is picked on the TV, with the remote: catalogue, game page, written rules and a rules video.',
+            'Ready-made presets and settings for each game: number of rounds, duration, the roles in Nuit au Village.',
+            'One controller per game, designed to fit a phone screen without scrolling; it says “Your turn!” and vibrates when your turn comes.',
+            'Every game ends with a scoreboard: podium, ranking and a button to play again with the same settings.',
             'TV pairing by QR code, rooms with a four-letter code, a nickname of your choice for each game.',
             'An AI referee judges answers in the word games, falling back on a player vote.',
             'Android apps for the phone and the Fire TV, built and signed by the CI.',
@@ -121,7 +123,7 @@ return [
         'defis' => [
             [
                 'Rules tested at 100%',
-                'The rules of every game are pure functions on the server, with randomness injected. The CI requires 100% coverage of that code: 669 tests as of version 1.0.0.',
+                'The rules of every game are pure functions on the server, with randomness injected. The CI requires 100% coverage of that code: 826 tests as of version 1.3.5.',
             ],
             [
                 'A screen for everyone',
@@ -135,9 +137,10 @@ return [
         'legendes' => [
             'gamejam.webp' => "A game of Havre: the island map on the TV, and each player's controller on their phone. Fictional data, running locally.",
             'gamejam-1.webp' => 'The catalogue on the TV, browsed with the remote, with the room code and its QR code.',
-            'gamejam-2.webp' => 'A game page: animated preview, game settings, written rules and the rules video.',
+            'gamejam-2.webp' => 'A game page: animated preview, presets, game settings, written rules and the rules video.',
             'gamejam-3.webp' => 'Two controllers during a card game: on the left, the player waits; on the right, it is their turn and the playable cards stand out.',
-            'gamejam-4.webp' => 'The ranking at the end of the game, before going back to the lobby.',
+            'gamejam-4.webp' => 'The podium at the end of the game, with the button to play again with the same settings.',
+            'gamejam-5.webp' => 'The settings of Nuit au Village: the roles of the game are picked on the TV.',
         ],
     ],
     'apex' => [
